@@ -58,4 +58,13 @@ class AlarmDefinitionRepository:
             sensor_id=row.sensor_id,
             component=row.component,
             sensor_type=row.sensor.sensor_type if row.sensor else None,
+            description=row.description,
+            probable_causes=row.probable_causes,
+            immediate_safety_actions=row.immediate_safety_actions,
+            resolution_steps=row.resolution_steps,
+            reset_conditions=row.reset_conditions,
+            restart_validation=row.restart_validation,
+            required_profile=row.required_profile,
+            loto_required=row.loto_required,
+            estimated_downtime_minutes=row.estimated_downtime_minutes,
         )

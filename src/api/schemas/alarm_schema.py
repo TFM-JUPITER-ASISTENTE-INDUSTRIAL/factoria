@@ -38,5 +38,14 @@ class AlarmDefinitionResponse(BaseModel):
     tag_id: str
     component: str | None = None
     severity: str
+    description: str | None = None
+    probable_causes: list[str] | None = None
+    immediate_safety_actions: list[str] | None = None
+    resolution_steps: list[str] | None = None
+    reset_conditions: list[str] | None = None
+    restart_validation: list[str] | None = None
+    required_profile: str | None = None
+    loto_required: bool | None = None
+    estimated_downtime_minutes: int | None = None
 
     model_config = ConfigDict(from_attributes=True)
