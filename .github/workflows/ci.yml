@@ -29,6 +29,33 @@ jobs:
       - name: Run tests
         run: PYTHONPATH=. uv run pytest -q
 
+  assistant-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: assistant
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Run ruff
+        run: uv run ruff check --config ../ruff.toml .
+
+      - name: Run tests
+        run: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q
+
   lint:
     runs-on: ubuntu-latest
 
