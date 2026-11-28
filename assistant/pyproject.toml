@@ -1,0 +1,22 @@
+[project]
+name = "factoria-assistant"
+version = "0.1.0"
+description = "Servicio de diagnostico RAG, orquestacion LangGraph y API del asistente FactorIA"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.28.1",
+    "langchain-openai>=0.3.0",
+    "langgraph>=0.3.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "qdrant-client>=1.13.0",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff==0.17.3",
+]
