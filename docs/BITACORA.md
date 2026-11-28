@@ -4,6 +4,22 @@
 
 ---
 
+## `2026-11-28` — Catálogo rico de las 165 alarmas versionado (`JUP-05`)
+
+### Resumen de trabajo realizado
+1. **Catálogo rico en el repositorio:**
+   - Añadido `data/alarm_catalogs/catalogo_completo_alarmas.json`, tomado de `Documentación Alarmas/Catalogo Línea Pontia/` en el Drive del equipo: 165 fichas con los 13 campos de los CSV y 17 campos adicionales (`description`, `trigger_condition`, `probable_causes`, impactos, `loto_required`, `escalation_required`, `estimated_downtime_minutes`, `keywords`, `rag_search_query`, entre otros).
+   - El seed sigue leyendo solo `*.csv`; el JSON es la fuente para ampliar PostgreSQL (`JUP-06`) y para la ingesta en Qdrant (`JUP-07`).
+2. **Validación automática (`tests/test_rich_alarm_catalog.py`):**
+   - 4 pruebas: catálogo no vacío y sin `alarm_id` duplicados, mismas alarmas que los cinco CSV, coincidencia de los 13 campos comunes y presencia y tipo de los campos ricos. La suite pasa a `38` pruebas.
+   - Resultado: 165 fichas, 100 % de correspondencia con los CSV y ningún campo vacío.
+3. **Decisiones para `JUP-06`:**
+   - Se persistirán en `alarm_definitions` nueve campos con los nombres del JSON: `description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required` y `estimated_downtime_minutes`. `keywords` y `rag_search_query` quedan para Qdrant.
+   - El importador seguirá leyendo los CSV y tomará los campos ricos del JSON por `alarm_id`.
+   - `required_profile` se guarda tal cual; 20 alarmas (11 de la serializadora, 6 de la estuchadora y 3 de la encajadora) requieren el perfil `IT_SERIALIZATION`, que se propone añadir a `TechnicalProfile` en `assistant/`.
+
+---
+
 ## `2026-11-28` — Servicio `migrator` desacoplado en Docker Compose (`JUP-04`)
 
 ### Resumen de trabajo realizado
