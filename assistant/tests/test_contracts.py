@@ -1,6 +1,4 @@
 from fastapi.testclient import TestClient
-
-from src.api.main import create_app
 from src.schemas.contracts import (
     AlarmSeverity,
     OperationMode,
@@ -8,6 +6,8 @@ from src.schemas.contracts import (
     WorkOrder,
     WorkOrderStatus,
 )
+
+from src.api.main import create_app
 
 
 def test_health_and_mode_endpoints() -> None:
