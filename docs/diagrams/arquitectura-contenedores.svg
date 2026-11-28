@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 650" width="100%" role="img" aria-label="Arquitectura de Contenedores y Servicios de FactorIA">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D4FF"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF8A00"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34D399"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #0B1220; }
+    .title { font: 700 20px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .subtitle { font: 400 13px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .group { fill: #0F172A; stroke: #334155; stroke-width: 1.5; rx: 12; }
+    .group-title { font: 700 12px Inter, system-ui, -apple-system, sans-serif; letter-spacing: 0.06em; fill: #94A3B8; }
+    .box-core { fill: #132238; stroke: #1463FF; stroke-width: 1.8; rx: 10; }
+    .box-db { fill: #12263A; stroke: #38BDF8; stroke-width: 1.8; rx: 10; }
+    .box-ai { fill: #15253B; stroke: #00D4FF; stroke-width: 1.8; rx: 10; }
+    .box-ui { fill: #172554; stroke: #60A5FA; stroke-width: 1.8; rx: 10; }
+    .box-ext { fill: #1F1A24; stroke: #FF8A00; stroke-width: 1.8; rx: 10; }
+    .node-title { font: 700 14px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .node-sub { font: 400 12px Inter, system-ui, -apple-system, sans-serif; fill: #CBD5E1; }
+    .node-meta { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .edge-label { font: 600 11px Inter, system-ui, -apple-system, sans-serif; fill: #E2E8F0; }
+    .label-bg { fill: #0B1220; opacity: 0.9; rx: 4; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1180" height="650" rx="14"/>
+  <text class="title" x="34" y="42">FactorIA — Arquitectura de Contenedores y Servicios</text>
+  <text class="subtitle" x="34" y="64">Monorepo desacoplado sobre Docker Compose: Core de Planta (src/) + Capa de IA (assistant/) + Frontend (frontend/)</text>
+
+  <!-- Grupo Cliente -->
+  <rect class="group" x="30" y="90" width="230" height="495" rx="12"/>
+  <text class="group-title" x="48" y="116">CLIENTE WEB</text>
+
+  <rect class="box-ui" x="48" y="210" width="194" height="205" rx="10"/>
+  <text class="node-title" x="145" y="242" text-anchor="middle">frontend (SPA)</text>
+  <text class="node-sub" x="145" y="264" text-anchor="middle">React + TypeScript + Tailwind</text>
+  <text class="node-meta" x="145" y="284" text-anchor="middle">Vite (:5173 / :80)</text>
+  <line x1="68" y1="300" x2="222" y2="300" stroke="#334155" stroke-width="1"/>
+  <text class="node-meta" x="68" y="324">- Linea de 5 maquinas en vivo</text>
+  <text class="node-meta" x="68" y="346">- Vista de subagentes por perfil</text>
+  <text class="node-meta" x="68" y="368">- Chat Copiloto streaming (SSE)</text>
+  <text class="node-meta" x="68" y="390">- Aprobacion HITL CRITICAL</text>
+
+  <!-- Grupo Core Planta -->
+  <rect class="group" x="315" y="90" width="565" height="255" rx="12"/>
+  <text class="group-title" x="333" y="116">CORE DE PLANTA (src/ · Python 3.12)</text>
+
+  <rect class="box-core" x="335" y="135" width="225" height="82" rx="10"/>
+  <text class="node-title" x="447" y="164" text-anchor="middle">simulator</text>
+  <text class="node-sub" x="447" y="185" text-anchor="middle">main.py · Ciclo cada 10s</text>
+  <text class="node-meta" x="447" y="203" text-anchor="middle">Emite alarmas validas no activas</text>
+
+  <rect class="box-db" x="630" y="135" width="230" height="82" rx="10"/>
+  <text class="node-title" x="745" y="164" text-anchor="middle">db · PostgreSQL 16</text>
+  <text class="node-sub" x="745" y="185" text-anchor="middle">Puerto :5432</text>
+  <text class="node-meta" x="745" y="203" text-anchor="middle">Maquinas, sensores, catalogo e historial</text>
+
+  <rect class="box-core" x="335" y="248" width="225" height="82" rx="10"/>
+  <text class="node-title" x="447" y="277" text-anchor="middle">plant-api · FastAPI</text>
+  <text class="node-sub" x="447" y="298" text-anchor="middle">Puerto :8000 · REST API</text>
+  <text class="node-meta" x="447" y="316" text-anchor="middle">/machines, /alarms, /resolve</text>
+
+  <rect class="box-core" x="630" y="248" width="230" height="82" rx="10"/>
+  <text class="node-title" x="745" y="277" text-anchor="middle">migrator (one-shot)</text>
+  <text class="node-sub" x="745" y="298" text-anchor="middle">alembic upgrade + seed</text>
+  <text class="node-meta" x="745" y="316" text-anchor="middle">Inicializacion desacoplada</text>
+
+  <!-- Grupo Capa IA -->
+  <rect class="group" x="315" y="380" width="565" height="205" rx="12"/>
+  <text class="group-title" x="333" y="406">CAPA DE INTELIGENCIA ARTIFICIAL (assistant/)</text>
+
+  <rect class="box-ai" x="335" y="425" width="240" height="140" rx="10"/>
+  <text class="node-title" x="455" y="454" text-anchor="middle">assistant-api</text>
+  <text class="node-sub" x="455" y="476" text-anchor="middle">FastAPI + LangGraph (:8001)</text>
+  <line x1="355" y1="490" x2="555" y2="490" stroke="#334155" stroke-width="1"/>
+  <text class="node-meta" x="455" y="512" text-anchor="middle">RAG + Guardrail determinista HITL</text>
+  <text class="node-meta" x="455" y="532" text-anchor="middle">Subagentes + WorkOrder + SSE</text>
+  <text class="node-meta" x="455" y="552" text-anchor="middle">Logging JSON estructurado</text>
+
+  <rect class="box-ai" x="635" y="425" width="225" height="140" rx="10"/>
+  <text class="node-title" x="747" y="454" text-anchor="middle">qdrant · VectorDB</text>
+  <text class="node-sub" x="747" y="476" text-anchor="middle">Puerto :6333 (REST + UI)</text>
+  <line x1="655" y1="490" x2="840" y2="490" stroke="#334155" stroke-width="1"/>
+  <text class="node-meta" x="747" y="512" text-anchor="middle">HNSW + Payload Indexes</text>
+  <text class="node-meta" x="747" y="532" text-anchor="middle">165 fichas ricas (UUIDv5)</text>
+  <text class="node-meta" x="747" y="552" text-anchor="middle">Dashboard :6333/dashboard</text>
+
+  <!-- Grupo Proveedores Externos -->
+  <rect class="group" x="925" y="380" width="225" height="205" rx="12"/>
+  <text class="group-title" x="943" y="406">PROVEEDORES (.env)</text>
+
+  <rect class="box-ext" x="945" y="425" width="185" height="140" rx="10"/>
+  <text class="node-title" x="1037" y="458" text-anchor="middle">LLM + Embeddings</text>
+  <text class="node-sub" x="1037" y="482" text-anchor="middle">OpenAI / Gemini API</text>
+  <line x1="965" y1="498" x2="1110" y2="498" stroke="#334155" stroke-width="1"/>
+  <text class="node-meta" x="1037" y="522" text-anchor="middle">Razonamiento y sintesis</text>
+  <text class="node-meta" x="1037" y="542" text-anchor="middle">Vectores semanticos</text>
+
+  <!-- Conexiones -->
+  <!-- simulator -> db -->
+  <line x1="560" y1="176" x2="626" y2="176" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect class="label-bg" x="568" y="154" width="52" height="16"/>
+  <text class="edge-label" x="594" y="166" text-anchor="middle">ORM</text>
+
+  <!-- migrator -> db -->
+  <line x1="745" y1="248" x2="745" y2="221" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect class="label-bg" x="752" y="226" width="68" height="16"/>
+  <text class="edge-label" x="786" y="238" text-anchor="middle">DDL + Seed</text>
+
+  <!-- plant-api -> db (ortogonal sin cruces) -->
+  <path d="M 560 272 L 595 272 L 595 196 L 626 196" fill="none" stroke="#60A5FA" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <rect class="label-bg" x="562" y="225" width="66" height="16"/>
+  <text class="edge-label" x="595" y="237" text-anchor="middle">SQLAlchemy</text>
+
+  <!-- migrator -> qdrant -->
+  <line x1="745" y1="330" x2="745" y2="421" stroke="#34D399" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-green)"/>
+  <rect class="label-bg" x="752" y="354" width="96" height="16"/>
+  <text class="edge-label" x="800" y="366" text-anchor="middle">Sync / Upsert</text>
+
+  <!-- assistant-api -> plant-api -->
+  <line x1="447" y1="425" x2="447" y2="334" stroke="#00D4FF" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+  <rect class="label-bg" x="454" y="354" width="128" height="16"/>
+  <text class="edge-label" x="518" y="366" text-anchor="middle">HTTP REST (alarmas)</text>
+
+  <!-- assistant-api <-> qdrant -->
+  <line x1="575" y1="495" x2="631" y2="495" stroke="#00D4FF" stroke-width="2.2" marker-end="url(#arrow-cyan)" marker-start="url(#arrow-cyan)"/>
+  <rect class="label-bg" x="576" y="472" width="58" height="16"/>
+  <text class="edge-label" x="605" y="484" text-anchor="middle">SDK</text>
+
+  <!-- frontend -> plant-api -->
+  <line x1="242" y1="289" x2="331" y2="289" stroke="#60A5FA" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect class="label-bg" x="249" y="266" width="76" height="16"/>
+  <text class="edge-label" x="287" y="278" text-anchor="middle">REST Planta</text>
+
+  <!-- frontend -> assistant-api -->
+  <path d="M 242 360 L 282 360 L 282 495 L 331 495" fill="none" stroke="#00D4FF" stroke-width="2.2" marker-end="url(#arrow-cyan)"/>
+  <rect class="label-bg" x="242" y="418" width="76" height="16"/>
+  <text class="edge-label" x="280" y="430" text-anchor="middle">REST + SSE</text>
+
+  <!-- assistant-api -> LLM API (por debajo sin cruzar qdrant) -->
+  <path d="M 455 565 L 455 616 L 1037 616 L 1037 569" fill="none" stroke="#FF8A00" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <rect class="label-bg" x="676" y="606" width="146" height="18"/>
+  <text class="edge-label" x="749" y="619" text-anchor="middle">Prompts + Embeddings</text>
+</svg>
