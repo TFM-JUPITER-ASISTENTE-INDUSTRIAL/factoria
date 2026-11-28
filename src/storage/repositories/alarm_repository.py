@@ -1,12 +1,12 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, joinedload
 
-from src.Exceptions.database_exception import DatabaseException
 from src.domain.alarm import Alarm, AlarmStatus
+from src.Exceptions.database_exception import DatabaseException
 from src.storage.entities.alarm_orm import AlarmORM
 
 
@@ -41,7 +41,7 @@ class AlarmRepository:
             return len(ids)
         except SQLAlchemyError as error:
             self.session.rollback()
-            raise DatabaseException("Error al guardar alarmas", original_exception=error)
+            raise DatabaseException("Error al guardar alarmas", original_exception=error) from error
 
     def get_by_id(self, alarm_id: int) -> Alarm | None:
         row = self.session.scalar(self._query().where(AlarmORM.id == alarm_id))
@@ -95,13 +95,13 @@ class AlarmRepository:
             alarm_id = row.id
             if row.status != AlarmStatus.SOLVED:
                 row.status = AlarmStatus.SOLVED
-                row.resolved_at = datetime.now(timezone.utc)
+                row.resolved_at = datetime.now(UTC)
             # Incluso si ya estaba resuelta, libera el bloqueo sin cambiar la fecha.
             self.session.commit()
             return self.get_by_id(alarm_id)
         except SQLAlchemyError as error:
             self.session.rollback()
-            raise DatabaseException("Error al resolver alarma", original_exception=error)
+            raise DatabaseException("Error al resolver alarma", original_exception=error) from error
 
     @staticmethod
     def _to_domain(row: AlarmORM) -> Alarm:

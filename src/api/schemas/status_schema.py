@@ -1,5 +1,6 @@
 from pydantic import BaseModel
 
+
 class FactoryStatusResponse(BaseModel):
     total_machines: int
     machines_online: int

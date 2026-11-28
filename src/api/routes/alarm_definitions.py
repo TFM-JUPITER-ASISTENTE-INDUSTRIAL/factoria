@@ -3,7 +3,9 @@ from sqlalchemy.orm import Session
 
 from src.api.dependencies import get_db
 from src.api.schemas.alarm_schema import AlarmDefinitionResponse
-from src.storage.repositories.alarm_definition_repository import AlarmDefinitionRepository
+from src.storage.repositories.alarm_definition_repository import (
+    AlarmDefinitionRepository,
+)
 
 router = APIRouter(prefix="/alarm-definitions", tags=["alarm-definitions"])
 
