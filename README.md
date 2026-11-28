@@ -21,6 +21,8 @@ Los cinco CSV versionados en `data/alarm_catalogs/` producen:
 | Sensores agrupados | 81 |
 | Definiciones de alarma | 165 |
 
+La misma carpeta contiene `catalogo_completo_alarmas.json`, el catálogo rico con las 165 fichas técnicas completas: descripción, condición de disparo, causas probables, impacto, acciones de seguridad, LOTO, pasos de resolución, reset, validación, tiempo estimado de parada y palabras clave de búsqueda. Coincide campo a campo con los cinco CSV y es la fuente para ampliar PostgreSQL y alimentar Qdrant. El seed actual solo lee los CSV.
+
 El simulador genera una nueva ocurrencia válida cada 10 segundos. Para ello vuelve a leer el estado de PostgreSQL, elige un sensor con fallos disponibles y selecciona una de sus definiciones no activas. La API permite consultar y resolver las ocurrencias.
 
 ## Sensores obtenidos del catálogo
@@ -297,9 +299,10 @@ uv run main.py
 
 ## Pruebas y CI
 
-La suite contiene 34 pruebas unitarias y no necesita una DDBB. Comprueba:
+La suite contiene 38 pruebas unitarias y no necesita una DDBB. Comprueba:
 
 - Contrato de los cinco CSV.
+- Correspondencia del catálogo rico JSON con los cinco CSV y presencia de sus campos.
 - 165 definiciones y 81 grupos.
 - Códigos `STACK` de Denester.
 - Extracción y validación de `sensor_type`.
@@ -356,7 +359,7 @@ factoria/
 │   ├── tests/
 │   ├── Dockerfile
 │   └── pyproject.toml
-├── data/alarm_catalogs/
+├── data/alarm_catalogs/            # 5 CSV del seed + catálogo rico JSON (165 fichas)
 ├── docs/                           # Arquitectura, ADRs, backlog, roadmap y diagramas SVG
 ├── src/
 │   ├── api/
@@ -390,7 +393,7 @@ factoria/
 
 ## Limitaciones actuales
 
-- Los CSV incluyen instrucciones de seguridad, resolución, reset, validación y perfil requerido, pero todavía no se persisten en PostgreSQL.
+- Los CSV y el catálogo rico JSON incluyen instrucciones de seguridad, LOTO, resolución, reset, validación, perfil requerido y tiempo estimado de parada, pero todavía no se persisten en PostgreSQL ni se indexan en Qdrant.
 - El simulador representa señales lógicas y no se comunica todavía con un PLC, MQTT u OPC-UA real.
 - Solo se admiten las severidades `ERROR` y `CRITICAL_ERROR` definidas por el importador.
 - El seed no elimina ni desactiva automáticamente una definición retirada de un CSV.
