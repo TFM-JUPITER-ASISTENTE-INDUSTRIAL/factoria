@@ -14,6 +14,9 @@ select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
 # Uso idiomático de FastAPI en los parámetros de las rutas, no es un bug.
 extend-immutable-calls = ["fastapi.Depends", "fastapi.Query"]
 
+[lint.isort]
+known-first-party = ["src"]
+
 [lint.per-file-ignores]
 # Alembic necesita importar los modelos para registrarlos en Base.metadata.
 "alembic/env.py" = ["F401"]
