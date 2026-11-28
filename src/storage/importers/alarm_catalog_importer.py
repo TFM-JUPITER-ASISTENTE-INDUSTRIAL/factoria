@@ -247,6 +247,7 @@ def import_alarm_catalogs(session: Session, directory: Path) -> dict[str, int]:
 
 if __name__ == "__main__":
     import argparse
+
     from src.storage.connectors.postgresql import SessionLocal
 
     parser = argparse.ArgumentParser()

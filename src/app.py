@@ -7,7 +7,9 @@ import time
 from sqlalchemy.orm import Session
 
 from src.services.alarm_event_service import AlarmEventService
-from src.storage.repositories.alarm_definition_repository import AlarmDefinitionRepository
+from src.storage.repositories.alarm_definition_repository import (
+    AlarmDefinitionRepository,
+)
 from src.storage.repositories.alarm_repository import AlarmRepository
 from src.storage.repositories.machine_repository import MachineRepository
 

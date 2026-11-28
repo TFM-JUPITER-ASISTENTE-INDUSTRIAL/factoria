@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from src.api.dependencies import get_db
-from src.api.schemas import AlarmResponse, MachineResponse
+from src.api.schemas import MachineResponse
 from src.storage.repositories.machine_repository import MachineRepository
 
 router = APIRouter(prefix="/machines", tags=["machines"])

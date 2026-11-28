@@ -1,5 +1,7 @@
 from src.domain.alarm import Alarm
-from src.storage.repositories.alarm_definition_repository import AlarmDefinitionRepository
+from src.storage.repositories.alarm_definition_repository import (
+    AlarmDefinitionRepository,
+)
 from src.storage.repositories.alarm_repository import AlarmRepository
 
 

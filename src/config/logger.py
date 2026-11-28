@@ -1,5 +1,6 @@
 import logging
 
+
 def setup_logging():
    formatter = logging.Formatter(
       '%(asctime)s - %(levelname)-7s - %(name)s - %(message)s',

@@ -3,8 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from src.storage.importers.alarm_catalog_importer import load_catalog_rows, sensor_type_from_tag
-
+from src.storage.importers.alarm_catalog_importer import (
+    load_catalog_rows,
+    sensor_type_from_tag,
+)
 
 REQUIRED_COLUMNS = [
     "alarm_id",

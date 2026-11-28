@@ -1,4 +1,12 @@
-from sqlalchemy import ARRAY, Column, Float, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import (
+    ARRAY,
+    Column,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import relationship
 
 from src.storage.connectors.postgresql import Base
