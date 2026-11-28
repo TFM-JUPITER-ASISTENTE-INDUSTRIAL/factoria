@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 760" width="100%" role="img" aria-label="Flujo Copiloto Humano con Router SQL vs RAG y Confirmacion HITL">
+  <defs>
+    <marker id="seq-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D4FF"/>
+    </marker>
+    <marker id="seq-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60A5FA"/>
+    </marker>
+    <marker id="seq-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF8A00"/>
+    </marker>
+    <marker id="seq-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #0B1220; }
+    .title { font: 700 20px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .subtitle { font: 400 13px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .actor { fill: #132238; stroke: #1463FF; stroke-width: 1.8; rx: 8; }
+    .actor-ai { fill: #15253B; stroke: #00D4FF; stroke-width: 1.8; rx: 8; }
+    .actor-txt { font: 700 13px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .actor-sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .lifeline { stroke: #334155; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .msg { font: 600 12px Inter, system-ui, -apple-system, sans-serif; fill: #E2E8F0; }
+    .msg-muted { font: 500 12px Inter, system-ui, -apple-system, sans-serif; fill: #CBD5E1; }
+    .alt-sql { fill: #0F1C33; fill-opacity: 0.72; stroke: #1463FF; stroke-width: 1.6; stroke-dasharray: 6 4; rx: 8; }
+    .badge-sql { fill: #1463FF; rx: 4; }
+    .alt-rag { fill: #0E2030; fill-opacity: 0.72; stroke: #00D4FF; stroke-width: 1.6; stroke-dasharray: 6 4; rx: 8; }
+    .badge-rag { fill: #00D4FF; rx: 4; }
+    .hitl-box { fill: #1B1612; fill-opacity: 0.75; stroke: #FF8A00; stroke-width: 1.8; stroke-dasharray: 7 4; rx: 10; }
+    .hitl-badge { fill: #FF8A00; rx: 4; }
+    .badge-dark-txt { font: 700 11px Inter, system-ui, -apple-system, sans-serif; fill: #0B1220; }
+    .badge-light-txt { font: 700 11px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1140" height="760" rx="14"/>
+  <text class="title" x="34" y="40">Flujo A — Modo Copiloto Humano (Router SQL vs RAG + SSE + HITL)</text>
+  <text class="subtitle" x="34" y="62">Usa PostgreSQL cuando hay codigo exacto y reserva Qdrant (RAG) para sintomas abiertos en lenguaje natural</text>
+
+  <!-- Actores / Participantes -->
+  <rect class="actor" x="40" y="84" width="160" height="48" rx="8"/>
+  <text class="actor-txt" x="120" y="106" text-anchor="middle">Operario / Tecnico</text>
+  <text class="actor-sub" x="120" y="122" text-anchor="middle">Usuario HMI</text>
+
+  <rect class="actor" x="260" y="84" width="160" height="48" rx="8"/>
+  <text class="actor-txt" x="340" y="106" text-anchor="middle">Frontend</text>
+  <text class="actor-sub" x="340" y="122" text-anchor="middle">React + Vite</text>
+
+  <rect class="actor-ai" x="485" y="84" width="170" height="48" rx="8"/>
+  <text class="actor-txt" x="570" y="106" text-anchor="middle">assistant-api</text>
+  <text class="actor-sub" x="570" y="122" text-anchor="middle">Router + LangGraph</text>
+
+  <rect class="actor" x="725" y="84" width="170" height="48" rx="8"/>
+  <text class="actor-txt" x="810" y="106" text-anchor="middle">plant-api</text>
+  <text class="actor-sub" x="810" y="122" text-anchor="middle">FastAPI + PostgreSQL</text>
+
+  <rect class="actor-ai" x="945" y="84" width="155" height="48" rx="8"/>
+  <text class="actor-txt" x="1022" y="106" text-anchor="middle">Qdrant</text>
+  <text class="actor-sub" x="1022" y="122" text-anchor="middle">VectorDB (165 fichas)</text>
+
+  <!-- Lineas de vida -->
+  <line class="lifeline" x1="120" y1="132" x2="120" y2="732"/>
+  <line class="lifeline" x1="340" y1="132" x2="340" y2="732"/>
+  <line class="lifeline" x1="570" y1="132" x2="570" y2="732"/>
+  <line class="lifeline" x1="810" y1="132" x2="810" y2="732"/>
+  <line class="lifeline" x1="1022" y1="132" x2="1022" y2="732"/>
+
+  <!-- Paso 1 -->
+  <text class="msg" x="230" y="160" text-anchor="middle">1. Pregunta sintoma o alarma</text>
+  <line x1="120" y1="168" x2="336" y2="168" stroke="#60A5FA" stroke-width="2" marker-end="url(#seq-blue)"/>
+
+  <!-- Paso 2 -->
+  <text class="msg" x="455" y="198" text-anchor="middle">2. POST /assistant/chat/stream</text>
+  <line x1="340" y1="206" x2="566" y2="206" stroke="#00D4FF" stroke-width="2" marker-end="url(#seq-cyan)"/>
+
+  <!-- Paso 3 -->
+  <text class="msg" x="690" y="236" text-anchor="middle">3. GET /alarms?status=ACTIVE (contexto vivo)</text>
+  <line x1="570" y1="244" x2="806" y2="244" stroke="#60A5FA" stroke-width="2" marker-end="url(#seq-blue)"/>
+
+  <!-- Bloque Ruta A: SQL Exacto -->
+  <rect class="alt-sql" x="530" y="264" width="560" height="96" rx="8"/>
+  <rect class="badge-sql" x="544" y="274" width="335" height="20" rx="4"/>
+  <text class="badge-light-txt" x="711" y="288" text-anchor="middle">RUTA A: CON CODIGO EXACTO O ALARMA ACTIVA</text>
+
+  <text class="msg" x="690" y="314" text-anchor="middle">4a. GET /alarm-definitions (lookup SQL)</text>
+  <line x1="570" y1="322" x2="806" y2="322" stroke="#60A5FA" stroke-width="2" marker-end="url(#seq-blue)"/>
+
+  <text class="msg-muted" x="690" y="343" text-anchor="middle">4b. Ficha exacta PostgreSQL (sin RAG)</text>
+  <line x1="810" y1="350" x2="574" y2="350" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#seq-blue)"/>
+
+  <!-- Bloque Ruta B: RAG Qdrant -->
+  <rect class="alt-rag" x="530" y="372" width="560" height="96" rx="8"/>
+  <rect class="badge-rag" x="544" y="382" width="445" height="20" rx="4"/>
+  <text class="badge-dark-txt" x="766" y="396" text-anchor="middle">RUTA B: SINTOMA LIBRE (ej. "hay un ruido raro en la empacadora")</text>
+
+  <text class="msg" x="796" y="422" text-anchor="middle">4a. search(vector, filter={machine_id, profile})</text>
+  <line x1="570" y1="430" x2="1018" y2="430" stroke="#00D4FF" stroke-width="2" marker-end="url(#seq-cyan)"/>
+
+  <text class="msg-muted" x="796" y="451" text-anchor="middle">4b. Top-K fichas tecnicas con score y payload</text>
+  <line x1="1022" y1="458" x2="574" y2="458" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#seq-cyan)"/>
+
+  <!-- Paso 5 -->
+  <text class="msg" x="345" y="498" text-anchor="middle">5. Stream SSE: diagnostico + acciones seguridad LOTO + citas</text>
+  <line x1="570" y1="506" x2="124" y2="506" stroke="#00D4FF" stroke-width="2.2" marker-end="url(#seq-cyan)"/>
+
+  <!-- Bloque HITL -->
+  <rect class="hitl-box" x="45" y="530" width="820" height="190" rx="10"/>
+  <rect class="hitl-badge" x="60" y="542" width="315" height="22" rx="4"/>
+  <text class="badge-dark-txt" x="217" y="557" text-anchor="middle">CONFIRMACION HUMANA OBLIGATORIA (HITL)</text>
+
+  <!-- Paso 6 -->
+  <text class="msg" x="230" y="588" text-anchor="middle">6. Confirma checklist seguridad/reset</text>
+  <line x1="120" y1="596" x2="336" y2="596" stroke="#FF8A00" stroke-width="2" marker-end="url(#seq-orange)"/>
+
+  <!-- Paso 7 -->
+  <text class="msg" x="455" y="626" text-anchor="middle">7. POST /work-orders/{id}/approve</text>
+  <line x1="340" y1="634" x2="566" y2="634" stroke="#FF8A00" stroke-width="2" marker-end="url(#seq-orange)"/>
+
+  <!-- Paso 8 -->
+  <text class="msg" x="690" y="664" text-anchor="middle">8. PATCH /alarms/{id}/resolve -&gt; SOLVED</text>
+  <line x1="570" y1="672" x2="806" y2="672" stroke="#10B981" stroke-width="2.2" marker-end="url(#seq-green)"/>
+
+  <!-- Paso 9 -->
+  <text class="msg" x="345" y="700" text-anchor="middle">9. Confirmacion de cierre auditado en HMI</text>
+  <line x1="570" y1="708" x2="124" y2="708" stroke="#10B981" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#seq-green)"/>
+</svg>

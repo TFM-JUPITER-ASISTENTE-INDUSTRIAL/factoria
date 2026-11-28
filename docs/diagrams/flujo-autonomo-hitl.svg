@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 710" width="100%" role="img" aria-label="Flujo de Simulacion Autonoma Multiagente con Guardrail HITL">
+  <defs>
+    <marker id="flow-cyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00D4FF"/>
+    </marker>
+    <marker id="flow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="flow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF8A00"/>
+    </marker>
+    <marker id="flow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+
+  <style>
+    .bg { fill: #0B1220; }
+    .title { font: 700 20px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .subtitle { font: 400 13px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .box-step { fill: #132238; stroke: #1463FF; stroke-width: 1.8; rx: 10; }
+    .box-ai { fill: #15253B; stroke: #00D4FF; stroke-width: 1.8; rx: 10; }
+    .box-gate { fill: #1F1A24; stroke: #FF8A00; stroke-width: 2; rx: 10; }
+    .box-ok { fill: #0F2922; stroke: #10B981; stroke-width: 1.8; rx: 10; }
+    .box-crit { fill: #2A1419; stroke: #EF4444; stroke-width: 1.8; rx: 10; }
+    .node-title { font: 700 14px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .node-sub { font: 400 12px Inter, system-ui, -apple-system, sans-serif; fill: #CBD5E1; }
+    .branch-ok { font: 700 12px Inter, system-ui, -apple-system, sans-serif; fill: #34D399; }
+    .branch-crit { font: 700 12px Inter, system-ui, -apple-system, sans-serif; fill: #FB923C; }
+    .branch-red { font: 700 12px Inter, system-ui, -apple-system, sans-serif; fill: #F87171; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1120" height="710" rx="14"/>
+  <text class="title" x="34" y="40">Flujo B — Simulacion Autonoma Multiagente y Bloqueo HITL</text>
+  <text class="subtitle" x="34" y="62">Grafo de estados en LangGraph: auto-resuelve ERROR normales y pausa CRITICAL_ERROR hasta aprobacion humana</text>
+
+  <!-- Nodo 1 -->
+  <rect class="box-step" x="335" y="92" width="450" height="58" rx="10"/>
+  <text class="node-title" x="560" y="117" text-anchor="middle">1. Alarma ACTIVE detectada en plant-api</text>
+  <text class="node-sub" x="560" y="137" text-anchor="middle">El simulador activa un fallo en una de las 5 maquinas</text>
+
+  <line x1="560" y1="150" x2="560" y2="176" stroke="#00D4FF" stroke-width="2" marker-end="url(#flow-cyan)"/>
+
+  <!-- Nodo 2 -->
+  <rect class="box-ai" x="275" y="180" width="570" height="62" rx="10"/>
+  <text class="node-title" x="560" y="206" text-anchor="middle">2. Nodo Diagnostico Determinista (Lookup SQL en plant-api)</text>
+  <text class="node-sub" x="560" y="227" text-anchor="middle">Recupera ficha exacta por machine_id + alarm_code (sin RAG para codigo conocido; LOTO y perfil)</text>
+
+  <line x1="560" y1="242" x2="560" y2="268" stroke="#00D4FF" stroke-width="2" marker-end="url(#flow-cyan)"/>
+
+  <!-- Nodo 3 -->
+  <rect class="box-ai" x="280" y="272" width="560" height="64" rx="10"/>
+  <text class="node-title" x="560" y="298" text-anchor="middle">3. Nodo Planificador (LangGraph): Emite WorkOrder JSON</text>
+  <text class="node-sub" x="560" y="320" text-anchor="middle">Asigna perfil requerido: OPERATOR | MAINTENANCE | AUTOMATION | QUALITY</text>
+
+  <line x1="560" y1="336" x2="560" y2="362" stroke="#FF8A00" stroke-width="2.2" marker-end="url(#flow-orange)"/>
+
+  <!-- Nodo 4 Decision -->
+  <rect class="box-gate" x="355" y="366" width="410" height="62" rx="10"/>
+  <text class="node-title" x="560" y="392" text-anchor="middle">4. Guardrail Determinista de Severidad</text>
+  <text class="node-sub" x="560" y="413" text-anchor="middle">Evaluacion en codigo (no delegada al prompt del LLM)</text>
+
+  <!-- Rama Izquierda: ERROR -->
+  <path d="M 355 397 L 265 397 L 265 470" fill="none" stroke="#10B981" stroke-width="2.2" marker-end="url(#flow-green)"/>
+  <text class="branch-ok" x="255" y="440" text-anchor="end">severity == ERROR</text>
+
+  <rect class="box-ok" x="70" y="474" width="390" height="76" rx="10"/>
+  <text class="node-title" x="265" y="502" text-anchor="middle">Subagente Simulado ejecuta reparacion</text>
+  <text class="node-sub" x="265" y="523" text-anchor="middle">Aplica plan de accion segun perfil asignado</text>
+  <text class="node-sub" x="265" y="540" text-anchor="middle">y valida condiciones de reinicio</text>
+
+  <line x1="265" y1="550" x2="265" y2="588" stroke="#10B981" stroke-width="2.2" marker-end="url(#flow-green)"/>
+
+  <rect class="box-ok" x="70" y="592" width="390" height="74" rx="10"/>
+  <text class="node-title" x="265" y="620" text-anchor="middle">PATCH /alarms/{id}/resolve</text>
+  <text class="node-sub" x="265" y="642" text-anchor="middle">Estado final: SOLVED · Traza auditada en logs</text>
+
+  <!-- Rama Derecha: CRITICAL_ERROR -->
+  <path d="M 765 397 L 845 397 L 845 470" fill="none" stroke="#EF4444" stroke-width="2.2" marker-end="url(#flow-red)"/>
+  <text class="branch-crit" x="855" y="440" text-anchor="start">severity == CRITICAL_ERROR</text>
+
+  <rect class="box-crit" x="620" y="474" width="450" height="76" rx="10"/>
+  <text class="node-title" x="845" y="502" text-anchor="middle">PAUSA HITL (LangGraph interrupt)</text>
+  <text class="node-sub" x="845" y="523" text-anchor="middle">WorkOrder: PENDING_APPROVAL · Cierre bloqueado</text>
+  <text class="node-sub" x="845" y="540" text-anchor="middle">Muestra alerta LOTO y boton Aprobar / Rechazar</text>
+
+  <!-- Sub-ramas aprobacion humana -->
+  <path d="M 755 550 L 755 572 L 695 572 L 695 588" fill="none" stroke="#10B981" stroke-width="2" marker-end="url(#flow-green)"/>
+  <text class="branch-ok" x="685" y="570" text-anchor="end">Aprobado</text>
+
+  <rect class="box-ok" x="575" y="592" width="240" height="74" rx="10"/>
+  <text class="node-title" x="695" y="620" text-anchor="middle">Reanuda grafo</text>
+  <text class="node-sub" x="695" y="642" text-anchor="middle">PATCH /alarms/{id}/resolve</text>
+
+  <path d="M 935 550 L 935 572 L 965 572 L 965 588" fill="none" stroke="#EF4444" stroke-width="2" marker-end="url(#flow-red)"/>
+  <text class="branch-red" x="975" y="570" text-anchor="start">Rechazado</text>
+
+  <rect class="box-crit" x="845" y="592" width="240" height="74" rx="10"/>
+  <text class="node-title" x="965" y="620" text-anchor="middle">Mantiene ACTIVE</text>
+  <text class="node-sub" x="965" y="642" text-anchor="middle">Registra escalado de guardia</text>
+</svg>
