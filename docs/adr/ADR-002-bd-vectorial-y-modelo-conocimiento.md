@@ -10,7 +10,9 @@
 
 ## 1. Contexto y Problema
 
-Los 5 CSV actuales de `factorIA/data/alarm_catalogs/` contienen 165 definiciones, pero en la documentación compartida del proyecto (`Documentación Alarmas/` en Google Drive del equipo) existen las **fichas técnicas ricas completas** en `.json` y `.md` que añaden: `description`, `trigger_condition`, `production_impact`, `quality_impact`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `requires_loto`, `estimated_downtime_min`, `escalate_to_specialist`, `related_tags` y `search_synonyms`.
+Los 5 CSV actuales de `factorIA/data/alarm_catalogs/` contienen 165 definiciones, pero en la documentación compartida del proyecto (`Documentación Alarmas/` en Google Drive del equipo) existen las **fichas técnicas ricas completas** en `.json` y `.md` que añaden: `description`, `trigger_condition`, `production_impact`, `product_quality_impact`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required`, `estimated_downtime_minutes`, `escalation_required`, `related_tags`, `keywords` y `rag_search_query`.
+
+> **Nota (`2026-11-28`):** los nombres de campo de este ADR se alinearon con los del catálogo versionado en `data/alarm_catalogs/catalogo_completo_alarmas.json` (por ejemplo, `loto_required` en lugar de `requires_loto`). La decisión no cambia.
 
 Además, la arquitectura objetivo requiere una **Base de Datos Vectorial** dedicada para habilitar búsqueda semántica de calidad sobre incidencias y manuales técnicos. Necesitamos decidir el motor vectorial, la partición de datos entre PostgreSQL y la BD Vectorial, y la estrategia de ingesta/filtrado.
 
@@ -36,8 +38,8 @@ Además, la arquitectura objetivo requiere una **Base de Datos Vectorial** dedic
 
 1. **Motor vectorial:** Se adopta **Qdrant** en `docker-compose.yml` utilizando el **SDK oficial `qdrant-client`** (sin ocultar administración ni filtros tras abstracciones genéricas).
 2. **Partición de la verdad (PostgreSQL vs Qdrant):**
-   - **PostgreSQL (`factorIA`):** Es la fuente de verdad transaccional y determinista. Enriqueceremos `alarm_definitions` (vía migración Alembic e importador actualizado) para persistir también los campos operativos críticos (`description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `requires_loto`, `estimated_downtime_min`) y exponerlos en la API REST.
-   - **Qdrant (colección `factoria_alarms_kb`):** Indexará la representación semántica rica de las **165 fichas** (combinando nombre, descripción, síntomas/causas, componente, sinónimos y procedimiento) junto al payload completo y **índices de payload (`PayloadSchemaType.KEYWORD` / `BOOL`)** sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile` y `requires_loto`.
+   - **PostgreSQL (`factorIA`):** Es la fuente de verdad transaccional y determinista. Enriqueceremos `alarm_definitions` (vía migración Alembic e importador actualizado) para persistir también los campos operativos críticos (`description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required`, `estimated_downtime_minutes`) y exponerlos en la API REST.
+   - **Qdrant (colección `factoria_alarms_kb`):** Indexará la representación semántica rica de las **165 fichas** (combinando nombre, descripción, síntomas/causas, componente, sinónimos y procedimiento) junto al payload completo y **índices de payload (`PayloadSchemaType.KEYWORD` / `BOOL`)** sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile` y `loto_required`.
 3. **Regla de enrutamiento (Router SQL vs RAG):**
    - **Ruta determinista (PostgreSQL):** 100% de las alarmas automáticas del simulador y consultas por `alarm_code` / alarma activa seleccionada en la HMI.
    - **Ruta semántica (Qdrant):** consultas abiertas en lenguaje natural por síntomas, sinónimos coloquiales (*"empacadora"* → `ENCAJADORA-01`) o futuros manuales técnicos PDF no estructurados.

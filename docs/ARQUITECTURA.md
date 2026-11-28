@@ -36,7 +36,7 @@
 | **`migrator`** | — | Python + Alembic | Servicio *one-shot* (`restart: "no"`) que aplica migraciones, ejecuta el `seed` relacional idempotente y dispara (o verifica) la ingesta en Qdrant. |
 | **`simulator`** | — | Python (`src/app.py`) | Genera una ocurrencia válida no activa cada 10s sobre las 5 máquinas. |
 | **`plant-api`** | `8000` | FastAPI (`src/api/`) | Expone y muta el estado operativo de la planta (máquinas, sensores, definiciones enriquecidas, alarmas y `PATCH /alarms/{id}/resolve`). |
-| **`qdrant`** | `6333` | Qdrant | Base de datos vectorial con HNSW + `payload indexes` (`machine_id`, `sensor_type`, `severity`, `required_profile`, `requires_loto`) y dashboard visual `:6333/dashboard`. |
+| **`qdrant`** | `6333` | Qdrant | Base de datos vectorial con HNSW + `payload indexes` (`machine_id`, `sensor_type`, `severity`, `required_profile`, `loto_required`) y dashboard visual `:6333/dashboard`. |
 | **`assistant-api`** | `8001` | FastAPI + LangGraph | Motor RAG, grafo de estados híbrido, despacho de órdenes de trabajo, guardado de checkpoints HITL, guardrail de seguridad y streaming SSE. |
 | **`frontend`** | `5173` / `80` | React + TS + Tailwind | Interfaz Hombre-Máquina (**HMI**) en vivo de las 5 máquinas, monitor de subagentes, chat SSE y panel de aprobación humana para `CRITICAL_ERROR`. |
 
@@ -88,8 +88,8 @@ factorIA/
 
 | Capa | Qué almacena | Para qué se usa |
 | :--- | :--- | :--- |
-| **PostgreSQL (`alarm_definitions`)** | Campos base actuales + `description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `requires_loto`, `estimated_downtime_min`. | Verdad transaccional, lookup exacto por `machine_id + alarm_code` (ej. `DEN-0002` o alarmas del simulador), validación determinista de perfil/LOTO en guardrails y visualización en HMI. |
-| **Qdrant (`factoria_alarms_kb`)** | ID determinista (`UUIDv5(NAMESPACE, external_alarm_id)`), vector del texto técnico combinado (`alarm_name + description + component + probable_causes + search_synonyms + resolution_steps`) + payload completo + índices sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile`, `requires_loto`. | Búsqueda semántica pre-filtrada ante consultas en lenguaje natural sin código exacto (ej. *"hay un ruido raro en la empacadora"*), sinónimos coloquiales y manuales técnicos extensos. |
+| **PostgreSQL (`alarm_definitions`)** | Campos base actuales + `description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required`, `estimated_downtime_minutes` (nombres del catálogo `catalogo_completo_alarmas.json`). | Verdad transaccional, lookup exacto por `machine_id + alarm_code` (ej. `DEN-0002` o alarmas del simulador), validación determinista de perfil/LOTO en guardrails y visualización en HMI. |
+| **Qdrant (`factoria_alarms_kb`)** | ID determinista (`UUIDv5(NAMESPACE, external_alarm_id)`), vector del texto técnico combinado (`alarm_name + description + component + probable_causes + keywords + resolution_steps`) + payload completo + índices sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile`, `loto_required`. | Búsqueda semántica pre-filtrada ante consultas en lenguaje natural sin código exacto (ej. *"hay un ruido raro en la empacadora"*), sinónimos coloquiales y manuales técnicos extensos. |
 
 ### 5.2. Contrato de Orden de Trabajo (`WorkOrder`)
 

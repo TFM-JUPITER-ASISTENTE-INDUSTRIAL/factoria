@@ -4,6 +4,24 @@
 
 ---
 
+## `2026-11-28` — Ficha técnica enriquecida en PostgreSQL y `GET /alarm-definitions` (`JUP-06`)
+
+### Resumen de trabajo realizado
+1. **Esquema (`alarm_definitions`):**
+   - Migración `66497a22d88f` (sobre `e83b6a912d04`) con nueve columnas opcionales: `description` (`text`), `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions` y `restart_validation` (`varchar[]`), `required_profile` (`varchar`), `loto_required` (`boolean`) y `estimated_downtime_minutes` (`integer`). Se crean `nullable` para poder aplicarse sobre bases con definiciones ya existentes; el seed las rellena a continuación.
+2. **Importador:**
+   - Nueva función `load_rich_details`: lee `catalogo_completo_alarmas.json`, toma los nueve campos por `alarm_id` y detiene la importación si hay `alarm_id` duplicados o si el JSON y los CSV no contienen las mismas alarmas. Sin JSON, el importador conserva el comportamiento anterior.
+   - `upsert_alarm_definition` incorpora esos campos a la comparación de cambios, de modo que la importación sigue siendo idempotente. El resumen del seed añade `rich_details`.
+3. **API:** `AlarmDefinition`, `AlarmDefinitionRepository` y `AlarmDefinitionResponse` exponen los nueve campos en `GET /alarm-definitions`.
+4. **Verificación:**
+   - Base existente: `definitions_updated: 165` y `rich_details: 165`; segundo arranque con `definitions_unchanged: 165`.
+   - Base vacía: aplica la cadena completa hasta `66497a22d88f` y crea las 165 definiciones ya enriquecidas; `downgrade` a `e83b6a912d04` sin errores.
+   - En PostgreSQL, las 165 definiciones tienen descripción y dato de LOTO; 74 requieren LOTO y 20 el perfil `IT_SERIALIZATION`.
+   - 5 pruebas nuevas (`tests/test_alarm_definition_rich_fields.py`); la suite pasa a `43`.
+5. **Documentación:** `README.md`, `STATUS.md`, `ARQUITECTURA.md`, `ROADMAP.md` y `ADR-002` usan los nombres reales del catálogo (`loto_required`, `estimated_downtime_minutes`, `keywords`…). El contrato `WorkOrder` de `assistant-api` no cambia.
+
+---
+
 ## `2026-11-28` — Catálogo rico de las 165 alarmas versionado (`JUP-05`)
 
 ### Resumen de trabajo realizado
