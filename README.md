@@ -21,7 +21,9 @@ Los cinco CSV versionados en `data/alarm_catalogs/` producen:
 | Sensores agrupados | 81 |
 | Definiciones de alarma | 165 |
 
-La misma carpeta contiene `catalogo_completo_alarmas.json`, el catálogo rico con las 165 fichas técnicas completas: descripción, condición de disparo, causas probables, impacto, acciones de seguridad, LOTO, pasos de resolución, reset, validación, tiempo estimado de parada y palabras clave de búsqueda. Coincide campo a campo con los cinco CSV y es la fuente para ampliar PostgreSQL y alimentar Qdrant. El seed actual solo lee los CSV.
+La misma carpeta contiene `catalogo_completo_alarmas.json`, el catálogo rico con las 165 fichas técnicas completas: descripción, condición de disparo, causas probables, impacto, acciones de seguridad, LOTO, pasos de resolución, reset, validación, tiempo estimado de parada y palabras clave de búsqueda. Coincide campo a campo con los cinco CSV y es la fuente para ampliar PostgreSQL y alimentar Qdrant.
+
+El seed lee los CSV y, si existe el JSON, toma de él nueve campos de cada ficha por `alarm_id` y los guarda en `alarm_definitions`: `description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required` y `estimated_downtime_minutes`. Si el JSON y los CSV no contienen exactamente las mismas alarmas, el seed se detiene sin escribir nada.
 
 El simulador genera una nueva ocurrencia válida cada 10 segundos. Para ello vuelve a leer el estado de PostgreSQL, elige un sensor con fallos disponibles y selecciona una de sus definiciones no activas. La API permite consultar y resolver las ocurrencias.
 
@@ -124,6 +126,15 @@ erDiagram
         string tag_id
         string component
         string severity
+        text description
+        varchar_array probable_causes
+        varchar_array immediate_safety_actions
+        varchar_array resolution_steps
+        varchar_array reset_conditions
+        varchar_array restart_validation
+        string required_profile
+        boolean loto_required
+        integer estimated_downtime_minutes
     }
     alarms {
         integer id PK
@@ -152,7 +163,7 @@ Con el proyecto arrancado:
 | `GET` | `/status` | Contadores globales de máquinas y alarmas activas. |
 | `GET` | `/machines` | Máquinas con PLC, sensores, definiciones y errores activos. |
 | `GET` | `/machines/{machine_id}` | Detalle de una máquina por su ID interno. |
-| `GET` | `/alarm-definitions` | Catálogo; admite `machine_id` y `sensor_id`. |
+| `GET` | `/alarm-definitions` | Catálogo con la ficha técnica enriquecida (seguridad, LOTO, resolución, reset, validación, perfil y tiempo estimado); admite `machine_id` y `sensor_id`. |
 | `GET` | `/alarms` | Ocurrencias; admite `status` y `machine_id`. |
 | `GET` | `/alarms/{alarm_id}` | Detalle enriquecido de una ocurrencia. |
 | `PATCH` | `/alarms/{alarm_id}/resolve` | Cambia una ocurrencia a `SOLVED`. |
@@ -259,7 +270,7 @@ Después vuelve a consultar la máquina y `/status`. El código resuelto debe de
 
 ## Migraciones y seed manuales
 
-El `head` actual de Alembic es `e83b6a912d04`.
+El `head` actual de Alembic es `66497a22d88f` (columnas de la ficha técnica enriquecida en `alarm_definitions`).
 
 ```bash
 docker compose run --rm migrator uv run alembic current
@@ -303,10 +314,12 @@ uv run main.py
 
 ## Pruebas y CI
 
-La suite contiene 38 pruebas unitarias y no necesita una DDBB. Comprueba:
+La suite contiene 43 pruebas unitarias y no necesita una DDBB. Comprueba:
 
 - Contrato de los cinco CSV.
 - Correspondencia del catálogo rico JSON con los cinco CSV y presencia de sus campos.
+- Carga de la ficha enriquecida por el importador y rechazo de catálogos JSON inconsistentes.
+- Exposición de los campos enriquecidos en la respuesta de `/alarm-definitions`.
 - 165 definiciones y 81 grupos.
 - Códigos `STACK` de Denester.
 - Extracción y validación de `sensor_type`.
@@ -397,7 +410,7 @@ factoria/
 
 ## Limitaciones actuales
 
-- Los CSV y el catálogo rico JSON incluyen instrucciones de seguridad, LOTO, resolución, reset, validación, perfil requerido y tiempo estimado de parada, pero todavía no se persisten en PostgreSQL ni se indexan en Qdrant.
+- La ficha técnica enriquecida se persiste en PostgreSQL, pero todavía no se indexa en Qdrant. Los campos del JSON que no van a PostgreSQL (`trigger_condition`, impactos, `keywords`, `rag_search_query`, etc.) solo se usarán en la ingesta vectorial.
 - El simulador representa señales lógicas y no se comunica todavía con un PLC, MQTT u OPC-UA real.
 - Solo se admiten las severidades `ERROR` y `CRITICAL_ERROR` definidas por el importador.
 - El seed no elimina ni desactiva automáticamente una definición retirada de un CSV.

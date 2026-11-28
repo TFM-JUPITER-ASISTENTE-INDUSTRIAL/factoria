@@ -29,9 +29,9 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 | :--- | :--- |
 | **Repositorio remoto** | `git@github.com:TFM-JUPITER-ASISTENTE-INDUSTRIAL/factoria.git` |
 | **Rama base `main`** | `0517f98` (`2026-10-20`, *Merge PR #4 `feature/introducir-datos-maestros`*) |
-| **Tests unitarios** | **34/34 pasando en `0.34s`** (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q`) |
-| **Esquema BD / Alembic** | PostgreSQL 16 + SQLAlchemy 2.0, head `e83b6a912d04` |
-| **Datos maestros actuales** | 5 máquinas, 5 PLCs, 81 sensores, 165 definiciones (pendiente incorporar campos enriquecidos de seguridad/resolución) |
+| **Tests unitarios** | **43/43 pasando** (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q`), verificado el `2026-11-28` |
+| **Esquema BD / Alembic** | PostgreSQL 16 + SQLAlchemy 2.0, head `66497a22d88f` (ficha técnica enriquecida en `alarm_definitions`), aplicado por el servicio `migrator` |
+| **Datos maestros actuales** | 5 máquinas, 5 PLCs, 81 sensores y 165 definiciones con la ficha técnica enriquecida (seguridad, LOTO, resolución, reset, validación, perfil y tiempo estimado), expuesta en `GET /alarm-definitions` |
 | **Rama remota `origin/feature/ci-ruff`** | Revisada (`d68fdf1`, Nitin): añade job `lint` con `ruff==0.17.3 --exit-zero` y `ruff.toml`. Sobre `main` reporta **`27` avisos** (`24` auto-fixables + `3` `B904`). |
 | **Higiene del repositorio** | `monitoring_log.json` eliminado e ignorado en `.gitignore`; `src/api/__init__.py` y `src/api/routes/__init__.py` versionados. |
 

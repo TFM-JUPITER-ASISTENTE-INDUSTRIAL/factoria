@@ -4,6 +4,40 @@
 
 ---
 
+## `2026-11-28` — Ficha técnica enriquecida en PostgreSQL y `GET /alarm-definitions` (`JUP-06`)
+
+### Resumen de trabajo realizado
+1. **Esquema (`alarm_definitions`):**
+   - Migración `66497a22d88f` (sobre `e83b6a912d04`) con nueve columnas opcionales: `description` (`text`), `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions` y `restart_validation` (`varchar[]`), `required_profile` (`varchar`), `loto_required` (`boolean`) y `estimated_downtime_minutes` (`integer`). Se crean `nullable` para poder aplicarse sobre bases con definiciones ya existentes; el seed las rellena a continuación.
+2. **Importador:**
+   - Nueva función `load_rich_details`: lee `catalogo_completo_alarmas.json`, toma los nueve campos por `alarm_id` y detiene la importación si hay `alarm_id` duplicados o si el JSON y los CSV no contienen las mismas alarmas. Sin JSON, el importador conserva el comportamiento anterior.
+   - `upsert_alarm_definition` incorpora esos campos a la comparación de cambios, de modo que la importación sigue siendo idempotente. El resumen del seed añade `rich_details`.
+3. **API:** `AlarmDefinition`, `AlarmDefinitionRepository` y `AlarmDefinitionResponse` exponen los nueve campos en `GET /alarm-definitions`.
+4. **Verificación:**
+   - Base existente: `definitions_updated: 165` y `rich_details: 165`; segundo arranque con `definitions_unchanged: 165`.
+   - Base vacía: aplica la cadena completa hasta `66497a22d88f` y crea las 165 definiciones ya enriquecidas; `downgrade` a `e83b6a912d04` sin errores.
+   - En PostgreSQL, las 165 definiciones tienen descripción y dato de LOTO; 74 requieren LOTO y 20 el perfil `IT_SERIALIZATION`.
+   - 5 pruebas nuevas (`tests/test_alarm_definition_rich_fields.py`); la suite pasa a `43`.
+5. **Documentación:** `README.md`, `STATUS.md`, `ARQUITECTURA.md`, `ROADMAP.md` y `ADR-002` usan los nombres reales del catálogo (`loto_required`, `estimated_downtime_minutes`, `keywords`…). El contrato `WorkOrder` de `assistant-api` no cambia.
+
+---
+
+## `2026-11-28` — Catálogo rico de las 165 alarmas versionado (`JUP-05`)
+
+### Resumen de trabajo realizado
+1. **Catálogo rico en el repositorio:**
+   - Añadido `data/alarm_catalogs/catalogo_completo_alarmas.json`, tomado de `Documentación Alarmas/Catalogo Línea Pontia/` en el Drive del equipo: 165 fichas con los 13 campos de los CSV y 17 campos adicionales (`description`, `trigger_condition`, `probable_causes`, impactos, `loto_required`, `escalation_required`, `estimated_downtime_minutes`, `keywords`, `rag_search_query`, entre otros).
+   - El seed sigue leyendo solo `*.csv`; el JSON es la fuente para ampliar PostgreSQL (`JUP-06`) y para la ingesta en Qdrant (`JUP-07`).
+2. **Validación automática (`tests/test_rich_alarm_catalog.py`):**
+   - 4 pruebas: catálogo no vacío y sin `alarm_id` duplicados, mismas alarmas que los cinco CSV, coincidencia de los 13 campos comunes y presencia y tipo de los campos ricos. La suite pasa a `38` pruebas.
+   - Resultado: 165 fichas, 100 % de correspondencia con los CSV y ningún campo vacío.
+3. **Decisiones para `JUP-06`:**
+   - Se persistirán en `alarm_definitions` nueve campos con los nombres del JSON: `description`, `probable_causes`, `immediate_safety_actions`, `resolution_steps`, `reset_conditions`, `restart_validation`, `required_profile`, `loto_required` y `estimated_downtime_minutes`. `keywords` y `rag_search_query` quedan para Qdrant.
+   - El importador seguirá leyendo los CSV y tomará los campos ricos del JSON por `alarm_id`.
+   - `required_profile` se guarda tal cual; 20 alarmas (11 de la serializadora, 6 de la estuchadora y 3 de la encajadora) requieren el perfil `IT_SERIALIZATION`, que se propone añadir a `TechnicalProfile` en `assistant/`.
+
+---
+
 ## `2026-11-28` — Servicio `migrator` desacoplado en Docker Compose (`JUP-04`)
 
 ### Resumen de trabajo realizado

@@ -1,4 +1,5 @@
 import csv
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,6 +16,18 @@ REQUIRED_COLUMNS = {
     "machine_name", "tag_id", "severity",
 }
 ALLOWED_SEVERITIES = {"ERROR", "CRITICAL_ERROR"}
+RICH_CATALOG_FILE = "catalogo_completo_alarmas.json"
+RICH_FIELDS = (
+    "description",
+    "probable_causes",
+    "immediate_safety_actions",
+    "resolution_steps",
+    "reset_conditions",
+    "restart_validation",
+    "required_profile",
+    "loto_required",
+    "estimated_downtime_minutes",
+)
 
 
 def sensor_type_from_tag(tag_id: str) -> str:
@@ -78,6 +91,29 @@ def load_catalog_rows(directory: Path) -> list[AlarmCatalogRow]:
     return rows
 
 
+def load_rich_details(directory: Path, alarm_ids: set[str]) -> dict[str, dict[str, object]]:
+    """Lee la ficha técnica enriquecida del JSON, indexada por alarm_id."""
+    path = directory / RICH_CATALOG_FILE
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as file:
+        entries = json.load(file)
+    details = {}
+    for entry in entries:
+        alarm_id = entry.get("alarm_id")
+        if alarm_id in details:
+            raise ValueError(f"{path.name}: alarm_id duplicado {alarm_id}")
+        details[alarm_id] = {field: entry.get(field) for field in RICH_FIELDS}
+    missing = alarm_ids - details.keys()
+    unknown = details.keys() - alarm_ids
+    if missing or unknown:
+        raise ValueError(
+            f"{path.name}: no coincide con los CSV "
+            f"(faltan {sorted(missing)}, sobran {sorted(unknown)})"
+        )
+    return details
+
+
 def get_or_create_machine(session: Session, external_id: str, name: str):
     machine = session.scalar(select(MachineORM).where(MachineORM.external_id == external_id))
     if machine is None:
@@ -119,7 +155,8 @@ def get_or_create_sensor(session: Session, machine: MachineORM, sensor_type: str
 
 
 def upsert_alarm_definition(session: Session, machine: MachineORM,
-                            sensor: SensorORM, row: AlarmCatalogRow) -> str:
+                            sensor: SensorORM, row: AlarmCatalogRow,
+                            details: dict[str, object] | None = None) -> str:
     by_id = session.scalar(select(AlarmDefinitionORM).where(
         AlarmDefinitionORM.external_alarm_id == row.alarm_id,
     ))
@@ -169,6 +206,8 @@ def upsert_alarm_definition(session: Session, machine: MachineORM,
         "component": row.component,
         "sensor_id": sensor.id,
     }
+    if details:
+        values.update(details)
     changed = any(getattr(definition, key) != value for key, value in values.items())
     for key, value in values.items():
         setattr(definition, key, value)
@@ -178,11 +217,13 @@ def upsert_alarm_definition(session: Session, machine: MachineORM,
 
 def import_alarm_catalogs(session: Session, directory: Path) -> dict[str, int]:
     rows = load_catalog_rows(directory)
+    details = load_rich_details(directory, {row.alarm_id for row in rows})
     result = {
         "files": len(list(directory.glob("*.csv"))), "rows": len(rows),
         "machines_created": 0, "sensors_created": 0,
         "definitions_created": 0, "definitions_updated": 0,
         "definitions_unchanged": 0,
+        "rich_details": len(details),
     }
     machines = {}
     for row in rows:
@@ -194,7 +235,7 @@ def import_alarm_catalogs(session: Session, directory: Path) -> dict[str, int]:
         sensor_type = sensor_type_from_tag(row.tag_id)
         sensor, created = get_or_create_sensor(session, machine, sensor_type)
         result["sensors_created"] += int(created)
-        status = upsert_alarm_definition(session, machine, sensor, row)
+        status = upsert_alarm_definition(session, machine, sensor, row, details.get(row.alarm_id))
         result[f"definitions_{status}"] += 1
 
     # error_codes se conserva como compatibilidad, derivado del catálogo.

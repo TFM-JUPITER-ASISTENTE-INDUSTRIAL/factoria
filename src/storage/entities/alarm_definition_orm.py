@@ -1,4 +1,14 @@
-from sqlalchemy import Column, ForeignKey, Index, Integer, String, UniqueConstraint
+from sqlalchemy import (
+    ARRAY,
+    Boolean,
+    Column,
+    ForeignKey,
+    Index,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import relationship
 
 from src.storage.connectors.postgresql import Base
@@ -20,6 +30,16 @@ class AlarmDefinitionORM(Base):
     tag_id = Column(String, nullable=False)
     component = Column(String, nullable=True)
     severity = Column(String, nullable=False)
+    # Ficha técnica enriquecida desde catalogo_completo_alarmas.json.
+    description = Column(Text, nullable=True)
+    probable_causes = Column(ARRAY(String), nullable=True)
+    immediate_safety_actions = Column(ARRAY(String), nullable=True)
+    resolution_steps = Column(ARRAY(String), nullable=True)
+    reset_conditions = Column(ARRAY(String), nullable=True)
+    restart_validation = Column(ARRAY(String), nullable=True)
+    required_profile = Column(String, nullable=True)
+    loto_required = Column(Boolean, nullable=True)
+    estimated_downtime_minutes = Column(Integer, nullable=True)
 
     machine = relationship("MachineORM", back_populates="alarm_definitions")
     sensor = relationship("SensorORM", back_populates="alarm_definitions")
