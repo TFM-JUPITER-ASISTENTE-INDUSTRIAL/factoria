@@ -312,15 +312,32 @@ La suite contiene 34 pruebas unitarias y no necesita una DDBB. Comprueba:
 Ejecución equivalente al workflow de GitHub Actions:
 
 ```bash
+uv run ruff check .
 DATABASE_URL="postgresql+psycopg://postgres:postgres@localhost:5432/factoria_test" \
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
 PYTHONPATH=. \
 uv run pytest -q
 ```
 
-La URL es necesaria para construir el engine durante los imports. Las pruebas usan dobles y no intentan conectarse a ella. El workflow `.github/workflows/ci.yml` ejecuta la suite en cada pull request.
+Para el servicio del asistente (`assistant/`):
+
+```bash
+cd assistant
+uv run ruff check --config ../ruff.toml .
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q
+```
+
+La URL es necesaria para construir el engine durante los imports. Las pruebas usan dobles y no intentan conectarse a ella. El workflow `.github/workflows/ci.yml` ejecuta las pruebas unitarias y el linter (`ruff.toml`) en cada pull request.
 
 La comprobación de PostgreSQL se realiza funcionalmente arrancando Docker y consultando la API, separada del CI unitario.
+
+## Documentación técnica y arquitectura
+
+El detalle de arquitectura objetivo, decisiones de diseño y planificación vive en [`docs/`](docs/README.md):
+
+- [Arquitectura objetivo](docs/ARQUITECTURA.md) y [ADRs](docs/adr/README.md) (`ADR-001`..`ADR-005`).
+- [Estado actual](docs/STATUS.md), [Backlog del equipo](docs/BACKLOG.md), [Roadmap](docs/ROADMAP.md) y [Bitácora](docs/BITACORA.md).
+- [Servicio asistente (`assistant-api`)](assistant/README.md).
 
 ## Estructura principal
 
@@ -328,7 +345,19 @@ La comprobación de PostgreSQL se realiza funcionalmente arrancando Docker y con
 factoria/
 ├── .github/workflows/ci.yml
 ├── alembic/versions/
+├── assistant/                      # Servicio IA (FastAPI + LangGraph + Qdrant)
+│   ├── src/
+│   │   ├── api/
+│   │   ├── config/
+│   │   ├── graph/
+│   │   ├── ingestion/
+│   │   ├── retrieval/
+│   │   └── schemas/
+│   ├── tests/
+│   ├── Dockerfile
+│   └── pyproject.toml
 ├── data/alarm_catalogs/
+├── docs/                           # Arquitectura, ADRs, backlog, roadmap y diagramas SVG
 ├── src/
 │   ├── api/
 │   │   ├── routes/
@@ -355,7 +384,8 @@ factoria/
 ├── docker-compose.yml
 ├── Dockerfile
 ├── main.py
-└── pyproject.toml
+├── pyproject.toml
+└── ruff.toml
 ```
 
 ## Limitaciones actuales
