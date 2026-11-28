@@ -4,6 +4,18 @@
 
 ---
 
+## `2026-11-28` — Alineación de contratos en `assistant/` y cierre documental de Hito 1 (`JUP-03`, `JUP-06`, `JUP-08`)
+
+### Resumen de trabajo realizado
+1. **Contratos de `assistant-api` (`assistant/src/schemas/contracts.py`):**
+   - Añadido el quinto perfil `IT_SERIALIZATION` a `TechnicalProfile` para cubrir las 20 alarmas del sistema de serialización presentes en `catalogo_completo_alarmas.json`.
+   - Unificados los nombres de `WorkOrder` con el catálogo y PostgreSQL (`loto_required` y `estimated_downtime_minutes` en lugar de `requires_loto` y `estimated_downtime_min`), junto con su verificación en `assistant/tests/test_contracts.py`.
+2. **Cierre de Hito 1 y sincronización documental:**
+   - Actualizados `docs/STATUS.md`, `docs/BACKLOG.md` (`JUP-06` completada), `docs/ROADMAP.md` (Hito 1 y Fase 1B completados) y `docs/ARQUITECTURA.md` (perfil `IT_SERIALIZATION` y contrato `WorkOrder`).
+   - Reflejada en la documentación la integración previa en `main` de Ruff en CI (`JUP-03`, PR #5 y PR #7) y del esqueleto inicial de `assistant/` (`JUP-08`, PR #8).
+
+---
+
 ## `2026-11-28` — Ficha técnica enriquecida en PostgreSQL y `GET /alarm-definitions` (`JUP-06`)
 
 ### Resumen de trabajo realizado
