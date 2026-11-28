@@ -188,29 +188,33 @@ docker compose up --build -d
 Servicios:
 
 - `db` (`factoria_db`): PostgreSQL 16 con volumen persistente y healthcheck.
-- `simulator` (`factoria_app`): aplica migraciones, ejecuta el seed e inicia la simulación.
+- `migrator` (`factoria_migrator`): servicio de ejecución única que aplica las migraciones, ejecuta el seed y termina con código `0`.
+- `simulator` (`factoria_app`): inicia la simulación.
 - `api` (`factoria_api`): expone FastAPI en el puerto 8000.
 
-El simulador ejecuta:
+Orden de arranque:
 
 ```text
-alembic upgrade head
-        ↓
-python -m src.storage.seed.seed
-        ↓
-python main.py
+db (healthy)
+     ↓
+migrator: alembic upgrade head → python -m src.storage.seed.seed → exit 0
+     ↓
+simulator (python main.py)  y  api (uvicorn)
 ```
 
-La API espera a que PostgreSQL esté saludable. Durante una primera construcción puede necesitar unos segundos adicionales mientras el simulador termina las migraciones y la importación.
+`simulator` y `api` solo arrancan cuando `migrator` ha terminado correctamente (`service_completed_successfully`). Si la migración o el seed fallan, ninguno de los dos se inicia.
 
 ### 3. Comprobar servicios y logs
 
 ```bash
 docker compose ps -a
+docker compose logs migrator
 docker compose logs --tail=100 simulator
 docker compose logs -f api
 docker compose logs -f simulator
 ```
+
+En `docker compose ps -a`, `factoria_migrator` debe aparecer como `Exited (0)`.
 
 Un seed repetido y sin cambios debe mostrar:
 
@@ -258,15 +262,15 @@ Después vuelve a consultar la máquina y `/status`. El código resuelto debe de
 El `head` actual de Alembic es `e83b6a912d04`.
 
 ```bash
-docker compose run --rm simulator uv run alembic current
-docker compose run --rm simulator uv run alembic upgrade head
-docker compose run --rm simulator uv run python -m src.storage.seed.seed
+docker compose run --rm migrator uv run alembic current
+docker compose run --rm migrator uv run alembic upgrade head
+docker compose run --rm migrator uv run python -m src.storage.seed.seed
 ```
 
 Validar el catálogo sin conservar cambios:
 
 ```bash
-docker compose run --rm simulator \
+docker compose run --rm migrator \
   uv run python -m src.storage.importers.alarm_catalog_importer \
   data/alarm_catalogs --dry-run
 ```
@@ -398,4 +402,3 @@ factoria/
 - Solo se admiten las severidades `ERROR` y `CRITICAL_ERROR` definidas por el importador.
 - El seed no elimina ni desactiva automáticamente una definición retirada de un CSV.
 - La API no tiene autenticación ni autorización.
-- Migraciones y seed todavía se ejecutan dentro del servicio `simulator`; no existe un servicio Compose de inicialización independiente.

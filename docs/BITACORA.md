@@ -4,6 +4,21 @@
 
 ---
 
+## `2026-11-28` — Servicio `migrator` desacoplado en Docker Compose (`JUP-04`)
+
+### Resumen de trabajo realizado
+1. **Nuevo servicio `migrator` (`factoria_migrator`):**
+   - Servicio de ejecución única (`restart: "no"`) que espera a `db` (`service_healthy`), ejecuta `alembic upgrade head` y el seed del catálogo, y termina con código `0`.
+2. **`simulator` y `api` desacoplados de la inicialización:**
+   - `simulator` ejecuta únicamente `main.py`; deja de aplicar migraciones y seed en cada arranque o reinicio (`restart: on-failure`).
+   - Ambos servicios dependen de `migrator` con `service_completed_successfully`, eliminando la condición de carrera por la que `api` podía arrancar antes de que existiera el esquema. Si `migrator` falla, no se inician.
+3. **Verificación en local:**
+   - Arranque desde volumen vacío (`docker compose down -v && docker compose up --build -d`): `migrator` aplica las 7 migraciones hasta `e83b6a912d04`, importa `5` máquinas, `81` sensores y `165` definiciones, y termina en `Exited (0)` antes de que arranquen `simulator` y `api`.
+   - Segundo arranque conservando el volumen: ninguna migración pendiente y seed con `definitions_unchanged: 165` (`0` creadas, `0` actualizadas).
+4. **Documentación:** `README.md` actualizado (servicios, orden de arranque, logs y comandos manuales con `docker compose run --rm migrator`) y estado de `JUP-03` y `JUP-04` actualizado en `BACKLOG.md`.
+
+---
+
 ## `2026-11-26` — Cierre de Arquitectura Objetivo, ADRs (`ADR-001`..`ADR-005`), Backlog y Revisión de CI Ruff
 
 ### Resumen de trabajo realizado
