@@ -1,6 +1,7 @@
 
 from src.domain.machine import Machine, MachineStatus
 
+
 #macjine necesita recibir un PLC
 class FakePLC:
     def __init__(self, sensors=None):

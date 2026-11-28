@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 
 
@@ -14,7 +14,7 @@ class Alarm:
     error_code: str
     status: AlarmStatus = AlarmStatus.ACTIVE
     machine_id: int | None = None
-    triggered_at: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
+    triggered_at: datetime = field(default_factory=lambda: datetime.now(UTC))
     resolved_at: datetime | None = None
     alarm_id: int | None = None
     alarm_definition_id: int | None = None

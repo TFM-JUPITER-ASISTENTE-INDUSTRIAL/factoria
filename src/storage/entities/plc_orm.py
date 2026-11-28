@@ -1,6 +1,8 @@
-from sqlalchemy import Boolean, Column, ForeignKey, Integer, String
+from sqlalchemy import Column, ForeignKey, Integer
 from sqlalchemy.orm import relationship
+
 from src.storage.connectors.postgresql import Base
+
 
 class PLCORM(Base):
     __tablename__ = "plcs"

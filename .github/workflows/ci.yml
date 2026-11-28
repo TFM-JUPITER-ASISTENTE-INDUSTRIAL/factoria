@@ -71,8 +71,5 @@ jobs:
       - name: Install ruff
         run: pip install ruff==0.17.3
 
-      # --exit-zero: muestra los avisos sin bloquear el PR (hay deuda heredada)
       - name: Run ruff
-        run: |
-          ruff check --exit-zero --output-format=concise .
-          ruff check --exit-zero --statistics .
+        run: ruff check --output-format=concise .

@@ -1,6 +1,8 @@
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.orm import relationship
+
 from src.storage.connectors.postgresql import Base
+
 
 class MachineORM(Base):
     __tablename__ = "machines"

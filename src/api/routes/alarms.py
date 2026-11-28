@@ -1,4 +1,3 @@
-from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
@@ -12,8 +11,8 @@ router = APIRouter(prefix="/alarms", tags=["alarms"])
 
 @router.get("", response_model=list[AlarmResponse])
 def get_alarms(
-    status: Optional[AlarmStatus] = None,
-        machine_id: Optional[int] = None,
+    status: AlarmStatus | None = None,
+        machine_id: int | None = None,
         db: Session = Depends(get_db)
 ):
     """Lista todas las alarmas con filtros opcionales por estado o máquina"""

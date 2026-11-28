@@ -2,16 +2,18 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
-from src.Exceptions.database_exception import DatabaseException
 from src.domain.alarm import AlarmStatus
 from src.domain.machine import Machine
 from src.domain.plc import PLC
 from src.domain.sensor import Sensor
+from src.Exceptions.database_exception import DatabaseException
 from src.storage.entities.alarm_orm import AlarmORM
 from src.storage.entities.machine_orm import MachineORM
 from src.storage.entities.plc_orm import PLCORM
 from src.storage.entities.sensor_orm import SensorORM
-from src.storage.repositories.alarm_definition_repository import AlarmDefinitionRepository
+from src.storage.repositories.alarm_definition_repository import (
+    AlarmDefinitionRepository,
+)
 
 
 class MachineRepository:
@@ -38,7 +40,7 @@ class MachineRepository:
             self.session.rollback()
             raise DatabaseException(
                 "Error al guardar la máquina", original_exception=error,
-            )
+            ) from error
 
     def _load(self, *filters) -> list[Machine]:
         stmt = (
