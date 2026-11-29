@@ -7,7 +7,7 @@
 | Fecha | Hito | Estado | Objetivo / Entregable de Seguimiento |
 | :--- | :--- | :---: | :--- |
 | `2026-11-05` | Hito 0 — Base de Planta | Completado | Revisión inicial tras PR #4 (`factorIA` base + catálogo de 165 alarmas). |
-| `2026-12-01` | **Hito 1 — Arquitectura & Calidad** | En curso | **Sprint 1:** 5 ADRs cerrados (`ADR-001`..`ADR-005`), `ARQUITECTURA.md` (diagramas SVG y contratos), `BACKLOG.md` repartido entre los 3, PR `feature/ci-ruff` revisado e higiene Git. |
+| `2026-12-01` | **Hito 1 — Arquitectura & Calidad** | Completado (`2026-11-28`) | **Sprint 1:** 5 ADRs cerrados (`ADR-001`..`ADR-005`), `ARQUITECTURA.md` (diagramas SVG y contratos), `BACKLOG.md` repartido entre los 3, PR `feature/ci-ruff` revisado, Ruff en 0 errores e higiene Git. |
 | `2027-01-19` | **Hito 2 — MVP Integrado + AWS** | Planificado | Postgres enriquecido + Qdrant (165 fichas ricas) + `assistant-api` (LangGraph Híbrido + HITL en `CRITICAL_ERROR`) + Frontend HMI React/TS/Tailwind (SSE) + despliegue en AWS. |
 | `2027-02-09` | **Hito 3 — Code Freeze & Validación E2E** | Planificado | Evaluación empírica (RAG, guardrails, latencia, coste), observabilidad, cumplimiento AI Act / seguridad industrial y demo ensayada. |
 | `2027-02-16` | **Release v1.0 — Presentación de Producto** | Objetivo final | Entrega completa de código, contenedores Docker, documentación técnica consolidada y demostración ejecutiva en vivo. |
@@ -45,8 +45,8 @@ Cada fase resuelve un bloque completo de dependencias antes de pasar al siguient
 - **Dependencia:** Parte de la Fase 0 (`factorIA` base); es requisito previo para que Daniel, Luis y Nitin trabajen en paralelo sin conflictos de diseño ni de archivos.
 - **Qué se construye:**
   - *Fase 1A (`JUP-01`, Daniel — completada):* Los 5 ADRs aceptados (`ADR-001`..`ADR-005`), diagramas SVG y contratos en [ARQUITECTURA.md](ARQUITECTURA.md) y reparto de tareas en [BACKLOG.md](BACKLOG.md).
-  - *Fase 1B (`JUP-02`, `JUP-03`, Nitin y Daniel — en curso):* Limpieza de archivos locales pendientes (`monitoring_log.json` a `.gitignore`, `__init__.py` en `src/api/`), revisión/merge de `origin/feature/ci-ruff`, fijación de `ruff==0.17.3` en `pyproject.toml` y corrección de los 27 avisos en `main`.
-- **Resultado verificable (`2026-12-01` — Hito 1):** Arquitectura aprobada, `ruff check .` con `0` errores, `34/34` tests en verde y reparto individual acordado para el trimestre.
+  - *Fase 1B (`JUP-02`, `JUP-03`, Nitin y Daniel — completada):* Limpieza de archivos locales pendientes (`monitoring_log.json` a `.gitignore`, `__init__.py` en `src/api/`), revisión/merge de `origin/feature/ci-ruff`, fijación de `ruff==0.17.3` en `pyproject.toml` y corrección de los 27 avisos en `main`.
+- **Resultado verificable (`2026-12-01` — Hito 1):** Arquitectura aprobada, `ruff check .` con `0` errores, `43/43` tests raíz + `2/2` en `assistant/` en verde y reparto individual acordado para el trimestre.
 
 ### Fase 2 — Enriquecimiento de Datos y Base de Conocimiento Vectorial · *Sprint 2A (`02 – 22 Dic 2026`)*
 - **Objetivo:** Dotar al sistema del conocimiento técnico completo de las 165 averías tanto para consulta exacta (PostgreSQL) como para búsqueda semántica por síntomas (Qdrant).

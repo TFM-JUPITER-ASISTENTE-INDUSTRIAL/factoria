@@ -11,7 +11,7 @@
 - **Alcance de datos MVP:** **Máquinas, sensores y averías** (estado en tiempo real en PostgreSQL + 165 fichas técnicas ricas con causas, medidas de seguridad/bloqueo físico **LOTO**, pasos de reparación, condiciones de reset y perfil requerido). Los sistemas de gestión de producción (**MES**) y de almacén/pedidos (**SAP**) quedan fuera del MVP como *Trabajo Futuro*.
 - **Modo Híbrido de Operación:**
   1. **Modo Copiloto Humano:** el operario o técnico consulta en lenguaje natural (síntomas abiertos vía RAG en Qdrant) o sobre una alarma activa (lookup exacto en PostgreSQL), recibe diagnóstico fundamentado con pasos de seguridad primero y confirma explícitamente antes de cerrar cualquier alarma.
-  2. **Modo Simulación Autónoma (Multiagente):** el orquestador vigila alarmas activas, recupera su ficha exacta por `machine_id + alarm_code` en PostgreSQL y despacha órdenes de trabajo a subagentes simulados por perfil (`OPERATOR`, `MAINTENANCE`, `AUTOMATION`, `QUALITY`). Auto-resuelve fallos normales (`ERROR`) y **bloquea cualquier fallo grave (`CRITICAL_ERROR`) esperando aprobación humana (*Human-in-the-Loop*)**.
+  2. **Modo Simulación Autónoma (Multiagente):** el orquestador vigila alarmas activas, recupera su ficha exacta por `machine_id + alarm_code` en PostgreSQL y despacha órdenes de trabajo a subagentes simulados por perfil (`OPERATOR`, `MAINTENANCE`, `AUTOMATION`, `QUALITY`, `IT_SERIALIZATION`). Auto-resuelve fallos normales (`ERROR`) y **bloquea cualquier fallo grave (`CRITICAL_ERROR`) esperando aprobación humana (*Human-in-the-Loop*)**.
 
 ### Glosario de Siglas de Dominio
 
@@ -58,7 +58,7 @@
 
 ## 4. Estructura Objetivo del Monorepo `factorIA/`
 
-Se respeta al 100% la estructura actual de `src/` y `tests/` (sin romper los 34 tests existentes) y se añaden las nuevas carpetas desacopladas:
+Se respeta al 100% la estructura actual de `src/` y `tests/` (sin romper la suite existente) y se añaden las nuevas carpetas desacopladas:
 
 ```text
 factorIA/
@@ -102,7 +102,7 @@ factorIA/
   "severity": "CRITICAL_ERROR",
   "mode": "AUTONOMOUS",
   "assigned_profile": "MAINTENANCE",
-  "requires_loto": true,
+  "loto_required": true,
   "safety_actions": [
     "Pulsar parada de emergencia si existe riesgo para el operario",
     "Aplicar bloqueo y consignacion (LOTO) antes de acceder a la zona de atasco"
@@ -111,7 +111,7 @@ factorIA/
     "Confirmar parada segura y consignacion",
     "Retirar manualmente la bandeja atascada"
   ],
-  "estimated_downtime_min": 20,
+  "estimated_downtime_minutes": 20,
   "status": "PENDING_APPROVAL",
   "hitl_required": true,
   "sources": ["ALM-DEN-0002 (DEN-0002)"],

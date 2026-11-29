@@ -14,6 +14,7 @@ class TechnicalProfile(StrEnum):
     MAINTENANCE = "MAINTENANCE"
     AUTOMATION = "AUTOMATION"
     QUALITY = "QUALITY"
+    IT_SERIALIZATION = "IT_SERIALIZATION"
 
 
 class AlarmSeverity(StrEnum):
@@ -38,10 +39,10 @@ class WorkOrder(BaseModel):
     severity: AlarmSeverity
     mode: OperationMode
     assigned_profile: TechnicalProfile
-    requires_loto: bool
+    loto_required: bool
     safety_actions: list[str] = Field(default_factory=list)
     action_plan: list[str] = Field(default_factory=list)
-    estimated_downtime_min: int = Field(ge=0)
+    estimated_downtime_minutes: int = Field(ge=0)
     status: WorkOrderStatus
     hitl_required: bool
     sources: list[str] = Field(default_factory=list)

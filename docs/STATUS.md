@@ -1,9 +1,9 @@
 # Estado Actual del Proyecto (`STATUS.md`)
 
 > **Última actualización:** `2026-11-28`  
-> **Fase activa:** **Fase 1 — Arquitectura Objetivo, ADRs y Sprint Hito 1**  
-> **Rama de trabajo:** `docs/arquitectura-objetivo-adrs` (sobre `main` `0517f98`)  
-> **Próximo hito:** **Martes `2026-12-01`** — Cierre Hito 1 (Arquitectura, Calidad CI y Reparto)
+> **Fase activa:** **Fase 2 y Fase 3 en paralelo (Sprint 2A — Datos Ricos, Qdrant y Núcleo LangGraph)**  
+> **Rama base `main`:** `461c9ae` (PR #11 mergeada; Hito 1 completado)  
+> **Próximo hito:** **Martes `2026-12-22`** — Integración Backend (`plant-api` + Qdrant + `assistant-api`)
 
 ---
 
@@ -11,7 +11,7 @@
 
 Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura completa en [ARQUITECTURA.md](ARQUITECTURA.md) y [BACKLOG.md](BACKLOG.md):
 
-1. **Producto Híbrido:** Copiloto Humano (chat/HMI con confirmación humana) + Modo Simulación Autónoma Multiagente (despacho de órdenes de trabajo según perfil `OPERATOR`, `MAINTENANCE`, `AUTOMATION`, `QUALITY`).
+1. **Producto Híbrido:** Copiloto Humano (chat/HMI con confirmación humana) + Modo Simulación Autónoma Multiagente (despacho de órdenes de trabajo según perfil `OPERATOR`, `MAINTENANCE`, `AUTOMATION`, `QUALITY`, `IT_SERIALIZATION`).
 2. **Alcance de Datos MVP:** **Solo Máquinas y Averías** (5 máquinas, 81 sensores y las **165 fichas técnicas completas** del catálogo enriquecido). Producción (**MES**) y Almacén/Pedidos (**SAP**) quedan documentados como *Trabajo Futuro*.
 3. **Seguridad (*Human-in-the-Loop*):** El modo Copiloto siempre exige confirmación humana antes de resolver. En Simulación Autónoma, los subagentes auto-resuelven `ERROR` normales, pero en **`CRITICAL_ERROR` bloquean el cierre y esperan aprobación humana**.
 4. **Arquitectura ([ADR-001](adr/ADR-001-arquitectura-integracion-ia.md)):** Monorepo en `factorIA` con servicios desacoplados en un único `docker-compose.yml` (`db`, `qdrant`, `migrator`, `simulator`, `plant-api`, `assistant-api`, `frontend`).
@@ -19,20 +19,21 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 6. **Modelos y Agentes ([ADR-003](adr/ADR-003-agente-herramientas-y-seguridad-hitl.md)):** **LLM + Embeddings por API** (`.env`) + **LangGraph** (grafo de estados con `interrupt` nativo para pausa HITL).
 7. **Interfaz ([ADR-004](adr/ADR-004-hmi-interfaz-y-tiempo-real.md)):** **React + TypeScript + Tailwind (Vite)** con estética FactorIA (HMI en vivo de las 5 máquinas, subagentes, chat SSE y aprobación `CRITICAL_ERROR`).
 8. **Seguimiento en Código ([ADR-005](adr/ADR-005-documentacion-y-seguimiento-en-codigo.md)):** Metodología *Docs-as-Code* versionando arquitectura, ADRs, roadmap, backlog, estado y diagramas SVG en `factorIA/docs/`.
-9. **Objetivo Hito 1 (`01 Dic`):** Paquete documental/arquitectónico completo + limpieza del repositorio e integración del PR de Ruff (`origin/feature/ci-ruff`). La implementación de Qdrant y la capa de IA arranca en paralelo el `02 Dic`.
+9. **Hito 1 (`01 Dic`, cerrado el `28 Nov`):** Paquete documental/arquitectónico completo, limpieza del repositorio, CI con Ruff en `0` errores, servicio `migrator`, catálogo rico en PostgreSQL (`JUP-04`..`JUP-06`) y esqueleto `assistant/` inicializado.
 
 ---
 
 ## 2. Estado Técnico Actual de `factorIA`
 
-| Aspecto | Estado Verificado (`2026-11-26`) |
+| Aspecto | Estado Verificado (`2026-11-28`) |
 | :--- | :--- |
 | **Repositorio remoto** | `git@github.com:TFM-JUPITER-ASISTENTE-INDUSTRIAL/factoria.git` |
-| **Rama base `main`** | `0517f98` (`2026-10-20`, *Merge PR #4 `feature/introducir-datos-maestros`*) |
-| **Tests unitarios** | **43/43 pasando** (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q`), verificado el `2026-11-28` |
+| **Rama base `main`** | `461c9ae` (*Merge PR #11 `feat/rich-alarm-definitions`*) |
+| **Tests unitarios** | **43/43 pasando** en raíz + **2/2 pasando** en `assistant/` (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q`) |
+| **Calidad / CI** | Ruff `0` errores en raíz y `assistant/`; CI activo con jobs `tests`, `assistant-tests` y `lint` (PR #5 y PR #7). |
 | **Esquema BD / Alembic** | PostgreSQL 16 + SQLAlchemy 2.0, head `66497a22d88f` (ficha técnica enriquecida en `alarm_definitions`), aplicado por el servicio `migrator` |
 | **Datos maestros actuales** | 5 máquinas, 5 PLCs, 81 sensores y 165 definiciones con la ficha técnica enriquecida (seguridad, LOTO, resolución, reset, validación, perfil y tiempo estimado), expuesta en `GET /alarm-definitions` |
-| **Rama remota `origin/feature/ci-ruff`** | Revisada (`d68fdf1`, Nitin): añade job `lint` con `ruff==0.17.3 --exit-zero` y `ruff.toml`. Sobre `main` reporta **`27` avisos** (`24` auto-fixables + `3` `B904`). |
+| **Servicio `assistant-api`** | Esqueleto inicializado en `assistant/` (PR #8): FastAPI (`/health`, `/assistant/autonomy/mode`), configuración tipada y contratos Pydantic (`WorkOrder` y `TechnicalProfile` alineados con `catalogo_completo_alarmas.json`). |
 | **Higiene del repositorio** | `monitoring_log.json` eliminado e ignorado en `.gitignore`; `src/api/__init__.py` y `src/api/routes/__init__.py` versionados. |
 
 ---
@@ -43,8 +44,8 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 
 ---
 
-## 4. Siguientes Acciones Inmediatas (antes del `01 Dic`)
+## 4. Siguientes Acciones Inmediatas (Sprint 2A)
 
-1. Mergear `docs/arquitectura-objetivo-adrs` a `main`.
-2. Aprobar y mergear `origin/feature/ci-ruff` (añadiendo `ruff==0.17.3` a `[dependency-groups] dev` en `pyproject.toml`) y corregir los 27 avisos en un PR aparte.
-3. Validar en equipo el reparto de tareas de [BACKLOG.md](BACKLOG.md) y arrancar Sprints 2A/3 el `02 Dic`.
+1. **`JUP-07` (Luis):** Levantar `qdrant` en `docker-compose.yml` e implementar `assistant/src/ingestion/` (ingesta idempotente UUIDv5 con `payload indexes` sobre las 165 fichas).
+2. **`JUP-08` / `JUP-09` (Daniel):** Implementar cliente `plant-api`, retriever Qdrant, Router SQL/RAG y grafo LangGraph híbrido (Copiloto SSE + Simulación Autónoma con `interrupt()` en `CRITICAL_ERROR`).
+3. **`JUP-10` (Nitin):** Añadir logging estructurado JSON (`trace_id`, `mode`, `alarm_code`, `latency_ms`, `token_usage`) en `assistant-api` y preparar el banco de casos para `JUP-16`.
