@@ -7,7 +7,7 @@ class AssistantSettings(BaseSettings):
     """Configuración del servicio assistant-api cargada desde variables de entorno."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=("../.env", ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -19,6 +19,7 @@ class AssistantSettings(BaseSettings):
     plant_api_url: str = "http://plant-api:8000"
     qdrant_url: str = "http://qdrant:6333"
     qdrant_collection: str = "factoria_alarms_kb"
+    alarm_catalog_path: str = "../data/alarm_catalogs/catalogo_completo_alarmas.json"
 
     # Proveedor LLM y Embeddings
     llm_model: str = "gpt-4o-mini"

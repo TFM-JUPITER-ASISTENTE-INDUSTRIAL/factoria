@@ -4,6 +4,26 @@
 
 ---
 
+## `2026-11-30` — Base vectorial Qdrant e ingesta idempotente del catálogo (`JUP-07`)
+
+### Resumen de trabajo realizado
+1. **Infraestructura (`docker-compose.yml`):**
+   - Servicio `qdrant` (`qdrant/qdrant:v1.20.2`, misma serie que `qdrant-client` 1.20) con volumen `qdrant_data`, puerto `6333` (API y dashboard) y healthcheck por TCP con `bash`, ya que la imagen no incluye `curl` ni `wget`.
+   - Servicio `ingestor` de ejecución única, construido desde `assistant/`, que espera a `qdrant` (`service_healthy`), monta `data/alarm_catalogs/` en solo lectura y recibe `OPENAI_API_KEY` desde `.env`. Ningún servicio depende de él.
+2. **Ingesta (`assistant/src/ingestion/`):**
+   - `catalog.py` compone el texto que se vectoriza (nombre, máquina, componente, descripción, causas, `keywords` y pasos), el payload (ficha completa, `sensor_type` y `content_hash`) y el identificador UUIDv5 derivado de `alarm_id`.
+   - `embeddings.py` encapsula el vectorizador de OpenAI (`text-embedding-3-small`, 1536 dimensiones); `store.py` crea la colección (coseno), los seis índices de payload y hace `upsert`; `pipeline.py` vectoriza solo las fichas nuevas o con `content_hash` distinto.
+   - Configuración: `alarm_catalog_path` y lectura de `../.env` además de `.env` en `AssistantSettings`.
+3. **Verificación:**
+   - Primera ingesta: `created: 165`, `points_in_collection: 165`. Segunda ingesta, desde el host o desde el contenedor `ingestor`: `unchanged: 165` y ninguna llamada a OpenAI.
+   - Búsqueda de *"hay un ruido raro en la empacadora"*: tres de los cuatro primeros resultados son de `ENCAJADORA-01`. Con filtro `machine_id = ENCAJADORA-01` y `loto_required = true` se devuelven solo esas alarmas (14 en total).
+   - 6 pruebas nuevas en `assistant/tests/test_ingestion.py` con Qdrant en memoria y un vectorizador de prueba; `assistant/` pasa a 8 pruebas.
+4. **Observaciones:**
+   - Las puntuaciones de similitud ante consultas cortas están muy próximas entre sí; la calidad de recuperación se medirá en `JUP-16`.
+   - El `Dockerfile` de `assistant/` no copia `uv.lock`, por lo que la imagen resuelve las dependencias en cada construcción. Se propone usar `uv sync --frozen --no-dev`.
+
+---
+
 ## `2026-11-28` — Alineación de contratos en `assistant/` y cierre documental de Hito 1 (`JUP-03`, `JUP-06`, `JUP-08`)
 
 ### Resumen de trabajo realizado
