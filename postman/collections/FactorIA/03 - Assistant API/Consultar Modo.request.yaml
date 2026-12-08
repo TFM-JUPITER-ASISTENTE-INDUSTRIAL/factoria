@@ -1,0 +1,5 @@
+$kind: http-request
+name: Consultar Modo
+order: 2000
+method: GET
+url: '{{assistant_api_url}}/assistant/autonomy/mode'

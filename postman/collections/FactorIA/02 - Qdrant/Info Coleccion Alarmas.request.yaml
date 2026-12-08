@@ -1,0 +1,5 @@
+$kind: http-request
+name: Info Coleccion Alarmas
+order: 2000
+method: GET
+url: '{{qdrant_url}}/collections/factoria_alarms_kb'

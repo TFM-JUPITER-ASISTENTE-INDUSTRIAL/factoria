@@ -1,0 +1,5 @@
+$kind: http-request
+name: Listar Colecciones
+order: 1000
+method: GET
+url: '{{qdrant_url}}/collections'

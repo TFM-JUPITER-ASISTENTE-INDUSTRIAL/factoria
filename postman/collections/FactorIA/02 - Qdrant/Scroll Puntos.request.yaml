@@ -1,0 +1,16 @@
+$kind: http-request
+name: Scroll Puntos
+order: 3000
+method: POST
+url: '{{qdrant_url}}/collections/factoria_alarms_kb/points/scroll'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "limit": 5,
+      "with_payload": true,
+      "with_vector": false
+    }

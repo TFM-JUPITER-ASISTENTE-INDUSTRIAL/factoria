@@ -1,0 +1,14 @@
+$kind: http-request
+name: Copiloto SSE - Ruta RAG (Encajadora)
+order: 6000
+method: POST
+url: '{{assistant_api_url}}/assistant/chat/stream'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "hay un ruido raro en la Encajadora"
+    }

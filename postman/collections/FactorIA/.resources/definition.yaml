@@ -1,0 +1,3 @@
+$kind: collection
+name: FactorIA
+description: Colección de pruebas para plant-api (8000), Qdrant (6333) y assistant-api (8001).

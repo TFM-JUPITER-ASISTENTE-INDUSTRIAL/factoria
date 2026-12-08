@@ -1,0 +1,27 @@
+name: Local
+values:
+  - key: plant_api_url
+    value: 'http://localhost:8000'
+    enabled: true
+    type: default
+    description: URL local de plant-api
+  - key: qdrant_url
+    value: 'http://localhost:6333'
+    enabled: true
+    type: default
+    description: URL local de Qdrant
+  - key: assistant_api_url
+    value: 'http://localhost:8001'
+    enabled: true
+    type: default
+    description: URL local de assistant-api
+  - key: machine_id
+    value: '1'
+    enabled: true
+    type: default
+    description: ID numérico de máquina para pruebas
+  - key: alarm_id
+    value: '1'
+    enabled: true
+    type: default
+    description: ID numérico de alarma para pruebas

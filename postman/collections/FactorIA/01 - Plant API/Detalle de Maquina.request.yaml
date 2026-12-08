@@ -1,0 +1,5 @@
+$kind: http-request
+name: Detalle de Maquina
+order: 3000
+method: GET
+url: '{{plant_api_url}}/machines/{{machine_id}}'

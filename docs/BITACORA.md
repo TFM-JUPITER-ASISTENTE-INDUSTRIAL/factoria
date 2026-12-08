@@ -4,6 +4,23 @@
 
 ---
 
+## `2026-12-08` — Capa de recuperación, Router SQL/RAG y Copiloto SSE en `assistant-api` (`JUP-08`)
+
+### Resumen de trabajo realizado
+1. **Capa `assistant/src/retrieval/`:**
+   - Implementados los puertos `PlantClient` y `KnowledgeRetriever`, el cliente HTTP `HttpPlantClient` (`httpx`) contra `plant-api` (`/machines`, `/alarms`, `/alarm-definitions`, `/alarms/{id}/resolve`) y el recuperador `QdrantKnowledgeRetriever` sobre `qdrant-client` con pre-filtrado por `machine_id`, `severity`, `required_profile` y `loto_required`.
+2. **Router SQL/RAG y prompts desacoplados (`assistant/src/graph/` y `assistant/src/prompts/`):**
+   - `router.py`: enrutamiento determinista a `sql` cuando detecta un patrón estructural de código de alarma (`[A-Z]{2,6}-\d{3,6}`) y a `rag` para síntomas abiertos, sin prefijos ni nombres de máquina hardcodeados.
+   - `prompts/copilot.py`: capa dedicada `CopilotPromptSet` para aislar los prompts del grafo LangGraph.
+   - `copilot.py`: grafo `StateGraph` en LangGraph (`route` → `fetch_sql` | `search_rag` → `build_prompt` → `generate`) con carga dinámica y cacheada de alias desde `GET /machines` fusionada con `MACHINE_ALIASES` en configuración.
+3. **API SSE y Docker Compose:**
+   - Implementado `POST /assistant/chat/stream` en `assistant/src/api/main.py` emitiendo eventos SSE (`metadata`, `token`, `done`) con inicialización *lazy* de dependencias.
+   - Añadido el servicio `assistant-api` (`:8001`) en `docker-compose.yml`.
+4. **Verificación:**
+   - 13 tests nuevos (`test_retrieval.py`, `test_graph_copilot.py`, `test_api_copilot.py`) usando `httpx.MockTransport`, `QdrantClient(":memory:")` y dobles de LLM; la suite de `assistant/` pasa a `21/21` con `ruff check .` en `0` errores.
+
+---
+
 ## `2026-11-30` — Base vectorial Qdrant e ingesta idempotente del catálogo (`JUP-07`)
 
 ### Resumen de trabajo realizado

@@ -1,0 +1,8 @@
+$kind: http-request
+name: Listar Alarmas Activas
+order: 5000
+method: GET
+url: '{{plant_api_url}}/alarms?status=ACTIVE'
+queryParams:
+  - key: status
+    value: ACTIVE

@@ -88,6 +88,25 @@ services:
     command: uv run --no-dev python -m src.ingestion
     networks:
       - factoria-network
+  assistant-api:
+    build: ./assistant
+    container_name: factoria_assistant_api
+    restart: on-failure
+    depends_on:
+      api:
+        condition: service_started
+      qdrant:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    environment:
+      - PLANT_API_URL=http://api:8000
+      - QDRANT_URL=http://qdrant:6333
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - MACHINE_ALIASES=${MACHINE_ALIASES:-{}}
+    command: uv run --no-dev uvicorn src.api.main:app --host 0.0.0.0 --port 8001
+    networks:
+      - factoria-network
 
 volumes:
   postgres_data:

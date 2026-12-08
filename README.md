@@ -207,6 +207,7 @@ Servicios:
 - `api` (`factoria_api`): expone FastAPI en el puerto 8000.
 - `qdrant` (`factoria_qdrant`): base de datos vectorial Qdrant `v1.20.2` con volumen persistente, healthcheck y dashboard en el puerto 6333.
 - `ingestor` (`factoria_ingestor`): servicio de ejecución única que vectoriza el catálogo rico e indexa las 165 fichas en la colección `factoria_alarms_kb`.
+- `assistant-api` (`factoria_assistant_api`): servicio FastAPI + LangGraph en el puerto `8001` (Router SQL/RAG y Copiloto SSE en `POST /assistant/chat/stream`).
 
 Orden de arranque:
 
@@ -374,7 +375,7 @@ PYTHONPATH=. \
 uv run pytest -q
 ```
 
-Para el servicio del asistente (`assistant/`), con 8 pruebas que incluyen la ingesta en Qdrant en memoria y un vectorizador de prueba, sin OpenAI ni Docker:
+Para el servicio del asistente (`assistant/`), con 21 pruebas (contratos, ingesta en Qdrant en memoria, `HttpPlantClient` con `MockTransport`, Router SQL/RAG, grafo LangGraph del Copiloto y streaming SSE, sin OpenAI ni Docker):
 
 ```bash
 cd assistant
@@ -404,9 +405,10 @@ factoria/
 │   ├── src/
 │   │   ├── api/
 │   │   ├── config/
-│   │   ├── graph/
+│   │   ├── graph/                  # Router SQL/RAG y grafo LangGraph del Copiloto
 │   │   ├── ingestion/              # Ingesta idempotente del catálogo en Qdrant
-│   │   ├── retrieval/
+│   │   ├── prompts/                # Plantillas y formateo de prompts desacoplados
+│   │   ├── retrieval/              # Cliente HTTP plant-api y retriever Qdrant
 │   │   └── schemas/
 │   ├── tests/
 │   ├── Dockerfile

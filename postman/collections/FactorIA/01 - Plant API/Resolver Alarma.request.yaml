@@ -1,0 +1,5 @@
+$kind: http-request
+name: Resolver Alarma
+order: 7000
+method: PATCH
+url: '{{plant_api_url}}/alarms/{{alarm_id}}/resolve'

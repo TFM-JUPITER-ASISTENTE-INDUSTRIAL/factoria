@@ -1,0 +1,14 @@
+$kind: http-request
+name: Cambiar Modo a AUTONOMOUS
+order: 3000
+method: PATCH
+url: '{{assistant_api_url}}/assistant/autonomy/mode'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "mode": "AUTONOMOUS"
+    }
