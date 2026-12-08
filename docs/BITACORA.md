@@ -4,6 +4,22 @@
 
 ---
 
+## `2026-12-08` — Simulación Autónoma LangGraph y Guardrail HITL en `assistant-api` (`JUP-09`)
+
+### Resumen de trabajo realizado
+1. **Grafo autónomo con `MemorySaver` e `interrupt()` (`assistant/src/graph/autonomous.py`):**
+   - Implementado `AutonomousOrchestrator` sobre `StateGraph` con checkpointer `MemorySaver` y almacén `InMemoryWorkOrderStore` (`WorkOrderStore` Protocol).
+   - Nodos deterministas: `fetch_alarm_context` (lookup exacto vía `plant-api` sin RAG), `dispatch_subagent` (asignación de perfil técnico, pasos LOTO y plan de acción desde la ficha de PostgreSQL), `safety_gate_hitl` (guardrail en código que auto-resuelve `ERROR` en modo `AUTONOMOUS` y pausa con `interrupt()` en `CRITICAL_ERROR` o modo `COPILOT`), `execute_resolution` (`PATCH /alarms/{id}/resolve`) y `reject_work_order`.
+2. **Contratos y API (`assistant/src/schemas/contracts.py` y `assistant/src/api/main.py`):**
+   - Ampliado `WorkOrder` con `subagent_trace`, `reviewer_note` y `resolved_at`, y añadido `AutonomyTickResponse`.
+   - Implementados `POST /assistant/diagnose/{alarm_id}`, `GET /assistant/work-orders` (con filtro `?status=`), `POST /assistant/work-orders/{work_order_id}/approve` y `POST /assistant/autonomy/tick`.
+3. **Verificación:**
+   - 8 tests nuevos (`test_graph_autonomous.py` y `test_api_autonomous.py`) cubriendo auto-resolución, pausa/reanudación HITL, rechazo sin cierre en planta, modo `COPILOT` y barrido `/autonomy/tick`; la suite de `assistant/` pasa a `29/29` con `ruff check .` en `0` errores.
+4. **Mejora futura anotada:**
+   - Migrar el checkpointer `MemorySaver` y `InMemoryWorkOrderStore` a una alternativa persistente (`PostgresSaver` o `SqliteSaver` + tabla de órdenes en PostgreSQL) para conservar hilos HITL pausados tras reinicios de `assistant-api`.
+
+---
+
 ## `2026-12-08` — Capa de recuperación, Router SQL/RAG y Copiloto SSE en `assistant-api` (`JUP-08`)
 
 ### Resumen de trabajo realizado
@@ -16,8 +32,9 @@
 3. **API SSE y Docker Compose:**
    - Implementado `POST /assistant/chat/stream` en `assistant/src/api/main.py` emitiendo eventos SSE (`metadata`, `token`, `done`) con inicialización *lazy* de dependencias.
    - Añadido el servicio `assistant-api` (`:8001`) en `docker-compose.yml`.
-4. **Verificación:**
+4. **Verificación e integración:**
    - 13 tests nuevos (`test_retrieval.py`, `test_graph_copilot.py`, `test_api_copilot.py`) usando `httpx.MockTransport`, `QdrantClient(":memory:")` y dobles de LLM; la suite de `assistant/` pasa a `21/21` con `ruff check .` en `0` errores.
+   - Incorporada la colección Postman (`postman/`) para pruebas manuales de `plant-api`, Qdrant y `assistant-api`; PR #15 validada y mergeada en `main` (`bc78d48`).
 
 ---
 

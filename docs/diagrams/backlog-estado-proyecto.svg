@@ -52,21 +52,21 @@
   <rect class="bg" x="0" y="0" width="1280" height="820" rx="14"/>
 
   <!-- Cabecera -->
-  <text class="title" x="30" y="42">FactorIA — Estado del Proyecto y Backlog (01 Dic 2026)</text>
+  <text class="title" x="30" y="42">FactorIA — Estado del Proyecto y Backlog (08 Dic 2026)</text>
   <text class="subtitle" x="30" y="64">Copiloto + Simulación Autónoma HITL · Equipo: Daniel Aguilera, Luis Torres y Nitin Babani</text>
 
   <!-- KPIs superiores -->
   <rect class="kpi-green" x="740" y="22" width="165" height="48"/>
   <text class="kpi-label" x="822" y="42" text-anchor="middle">HITO 1: COMPLETADO</text>
-  <text class="kpi-sub" x="822" y="59" text-anchor="middle">Cerrado 28 Nov · main b666569</text>
+  <text class="kpi-sub" x="822" y="59" text-anchor="middle">Cerrado 28 Nov · main bc78d48</text>
 
   <rect class="kpi-cyan" x="917" y="22" width="175" height="48"/>
-  <text class="kpi-label" x="1004" y="42" text-anchor="middle">6 / 18 TAREAS HECHAS</text>
-  <text class="kpi-sub" x="1004" y="59" text-anchor="middle">1 en PR (#13) · 1 en curso</text>
+  <text class="kpi-label" x="1004" y="42" text-anchor="middle">8 / 18 TAREAS HECHAS</text>
+  <text class="kpi-sub" x="1004" y="59" text-anchor="middle">Sprint 2A: 5/7 · Siguiente: JUP-09</text>
 
   <rect class="kpi-blue" x="1104" y="22" width="146" height="48"/>
   <text class="kpi-label" x="1177" y="42" text-anchor="middle">CI EN VERDE</text>
-  <text class="kpi-sub" x="1177" y="59" text-anchor="middle">45/45 tests · Ruff 0 avisos</text>
+  <text class="kpi-sub" x="1177" y="59" text-anchor="middle">64/64 tests · Ruff 0 avisos</text>
 
   <!-- Barra de Roadmap / Hitos -->
   <rect class="panel" x="30" y="86" width="1220" height="94"/>
@@ -75,7 +75,7 @@
   <!-- Línea base timeline -->
   <line x1="110" y1="132" x2="1170" y2="132" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
   <!-- Progreso completado + actual -->
-  <line x1="110" y1="132" x2="465" y2="132" stroke="url(#progress-grad)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="110" y1="132" x2="555" y2="132" stroke="url(#progress-grad)" stroke-width="4" stroke-linecap="round"/>
 
   <!-- Hito 0 -->
   <circle cx="110" cy="132" r="8" fill="#34D399"/>
@@ -174,26 +174,26 @@
   <text class="task-meta" x="366" y="439">Owner: Luis · Seguridad, LOTO y pasos</text>
 
   <!-- JUP-07 -->
-  <rect class="card-pr" x="354" y="454" width="262" height="58"/>
+  <rect class="card-done" x="354" y="454" width="262" height="58"/>
   <text class="task-id" x="366" y="472">JUP-07</text>
-  <rect class="badge-pr" x="526" y="460" width="78" height="17"/>
-  <text class="badge-pr-txt" x="565" y="472" text-anchor="middle">EN PR #13</text>
-  <text class="task-title" x="366" y="490">Qdrant + ingesta UUIDv5 idempotente</text>
-  <text class="task-meta" x="366" y="505">Owner: Luis · CI en verde, lista para review</text>
+  <rect class="badge-done" x="526" y="460" width="78" height="17"/>
+  <text class="badge-done-txt" x="565" y="472" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="366" y="490">Qdrant + ingesta UUIDv5 (PR #13)</text>
+  <text class="task-meta" x="366" y="505">Owner: Luis · 165 fichas indexadas</text>
 
   <!-- JUP-08 -->
-  <rect class="card-wip" x="354" y="520" width="262" height="62"/>
+  <rect class="card-done" x="354" y="520" width="262" height="62"/>
   <text class="task-id" x="366" y="538">JUP-08</text>
-  <rect class="badge-wip" x="526" y="526" width="78" height="17"/>
-  <text class="badge-wip-txt" x="565" y="538" text-anchor="middle">EN CURSO</text>
-  <text class="task-title" x="366" y="556">assistant-api + Router SQL/RAG + SSE</text>
-  <text class="task-meta" x="366" y="572">Owner: Daniel · Esqueleto en main, lógica ahora</text>
+  <rect class="badge-done" x="526" y="526" width="78" height="17"/>
+  <text class="badge-done-txt" x="565" y="538" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="366" y="556">assistant-api + Router + SSE (PR #15)</text>
+  <text class="task-meta" x="366" y="572">Owner: Daniel · Copiloto y colección Postman</text>
 
   <!-- JUP-09 -->
-  <rect class="card-todo" x="354" y="590" width="262" height="62"/>
+  <rect class="card-wip" x="354" y="590" width="262" height="62"/>
   <text class="task-id" x="366" y="608">JUP-09</text>
-  <rect class="badge-todo" x="526" y="596" width="78" height="17"/>
-  <text class="badge-todo-txt" x="565" y="608" text-anchor="middle">PENDIENTE</text>
+  <rect class="badge-wip" x="526" y="596" width="78" height="17"/>
+  <text class="badge-wip-txt" x="565" y="608" text-anchor="middle">SIGUIENTE</text>
   <text class="task-title" x="366" y="626">LangGraph Autónomo + interrupt() HITL</text>
   <text class="task-meta" x="366" y="642">Owner: Daniel · Bloqueo CRITICAL_ERROR</text>
 
@@ -287,10 +287,10 @@
   <!-- Caja de Foco Actual -->
   <rect x="974" y="586" width="262" height="124" fill="#102038" stroke="#1463FF" stroke-width="1.4" rx="8"/>
   <text class="task-id" x="988" y="610" fill="#60A5FA">FOCO INMEDIATO (ESTA SEMANA)</text>
-  <text class="task-meta" x="988" y="632" fill="#E2E8F0">1. Revisar y mergear PR #13 (Qdrant)</text>
-  <text class="task-meta" x="988" y="652" fill="#E2E8F0">2. Desarrollar JUP-08 / JUP-09 (LangGraph</text>
-  <text class="task-meta" x="988" y="668" fill="#E2E8F0">   Copiloto SSE + Simulación HITL)</text>
-  <text class="task-meta" x="988" y="688" fill="#E2E8F0">3. Arrancar JUP-10 (Logging JSON)</text>
+  <text class="task-meta" x="988" y="632" fill="#E2E8F0">1. Desarrollar JUP-09 (LangGraph</text>
+  <text class="task-meta" x="988" y="648" fill="#E2E8F0">   Simulación Autónoma + HITL)</text>
+  <text class="task-meta" x="988" y="668" fill="#E2E8F0">2. Arrancar JUP-10 (Logging JSON)</text>
+  <text class="task-meta" x="988" y="688" fill="#E2E8F0">3. Integración Backend (22 Dic)</text>
 
   <!-- Footer técnico -->
   <rect class="panel" x="30" y="744" width="1220" height="54"/>
