@@ -51,6 +51,7 @@ En un entorno industrial con `103` alarmas `CRITICAL_ERROR` y requisitos de bloq
 - **Positivas:** El guardrail de seguridad vive en la transición determinista del grafo (imposible de saltarse por *prompt injection*); la demo en vivo muestra tanto automatización multiagente como control humano estricto; las imágenes Docker se mantienen ligeras sin PyTorch/CUDA.
 - **Negativas / Deuda asumida:** Dependencia de conectividad a API externa para inferencia/embeddings y gestión de estado de hilos (*threads*) del checkpointer de LangGraph.
 - **Mitigación:** Encapsular la capa LLM/Embeddings tras interfaces simples y persistir los checkpoints de LangGraph en PostgreSQL (o SQLite en dev) para sobrevivir reinicios.
+- **Mejora futura (`JUP-09`):** La primera iteración (`JUP-09`) utiliza `MemorySaver` y `InMemoryWorkOrderStore` en memoria del proceso `assistant-api` para mantener el servicio ligero y sin dependencias adicionales. Queda planificado migrar el checkpointer y el almacén de `WorkOrder` a una opción persistente (`PostgresSaver` / `SqliteSaver` + tabla en PostgreSQL) para tolerar reinicios de contenedor y escalado horizontal con múltiples *workers*.
 
 ## 6. Contratos y Tareas Derivadas
 
