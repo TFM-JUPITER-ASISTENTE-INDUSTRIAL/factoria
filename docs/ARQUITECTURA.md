@@ -33,10 +33,11 @@
 | Servicio | Puerto | Tecnología | Responsabilidad Única |
 | :--- | :---: | :--- | :--- |
 | **`db`** | `5432` | PostgreSQL 16 | Fuente de verdad transaccional: máquinas, PLCs, sensores, catálogo completo de definiciones e histórico de ocurrencias de alarmas. |
-| **`migrator`** | — | Python + Alembic | Servicio *one-shot* (`restart: "no"`) que aplica migraciones, ejecuta el `seed` relacional idempotente y dispara (o verifica) la ingesta en Qdrant. |
+| **`migrator`** | — | Python + Alembic | Servicio *one-shot* (`restart: "no"`) que aplica migraciones, ejecuta el `seed` relacional idempotente. |
 | **`simulator`** | — | Python (`src/app.py`) | Genera una ocurrencia válida no activa cada 10s sobre las 5 máquinas. |
 | **`plant-api`** | `8000` | FastAPI (`src/api/`) | Expone y muta el estado operativo de la planta (máquinas, sensores, definiciones enriquecidas, alarmas y `PATCH /alarms/{id}/resolve`). |
-| **`qdrant`** | `6333` | Qdrant | Base de datos vectorial con HNSW + `payload indexes` (`machine_id`, `sensor_type`, `severity`, `required_profile`, `loto_required`) y dashboard visual `:6333/dashboard`. |
+| **`qdrant`** | `6333` | Qdrant | Base de datos vectorial con HNSW + `payload indexes` (`machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile`, `loto_required`) y dashboard visual `:6333/dashboard`. |
+| **`ingestor`** | — | Python (`assistant/src/ingestion/`) | Servicio *one-shot* (`restart: "no"`) que espera a `qdrant` (`service_healthy`) e indexa las 165 fichas en `factoria_alarms_kb` con UUIDv5; solo vectoriza las fichas nuevas o modificadas (`content_hash`). |
 | **`assistant-api`** | `8001` | FastAPI + LangGraph | Motor RAG, grafo de estados híbrido, despacho de órdenes de trabajo, guardado de checkpoints HITL, guardrail de seguridad y streaming SSE. |
 | **`frontend`** | `5173` / `80` | React + TS + Tailwind | Interfaz Hombre-Máquina (**HMI**) en vivo de las 5 máquinas, monitor de subagentes, chat SSE y panel de aprobación humana para `CRITICAL_ERROR`. |
 
@@ -63,7 +64,7 @@ Se respeta al 100% la estructura actual de `src/` y `tests/` (sin romper la suit
 ```text
 factorIA/
 ├── .github/workflows/ci.yml        # CI unitario + lint Ruff + futuros jobs assistant/frontend
-├── docker-compose.yml              # db + qdrant + migrator + simulator + plant-api + assistant-api + frontend
+├── docker-compose.yml              # db + qdrant + migrator + ingestor + simulator + plant-api + assistant-api + frontend
 ├── docs/                           # Documentacion tecnica, ADRs, ARQUITECTURA.md, BACKLOG.md y diagrams/*.svg
 ├── data/alarm_catalogs/            # 5 CSV + fuente rica JSON consolidada (165 fichas)
 ├── alembic/                        # Migraciones PostgreSQL (plant)

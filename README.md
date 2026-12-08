@@ -186,7 +186,10 @@ Variables necesarias:
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=postgres
 POSTGRES_DB=factoria
+OPENAI_API_KEY=<clave de OpenAI>
 ```
+
+`OPENAI_API_KEY` solo la necesita el servicio `ingestor` para vectorizar el catálogo. Sin ella, la planta arranca igualmente y solo `ingestor` termina con error.
 
 No subas `.env` al repositorio.
 
@@ -202,6 +205,8 @@ Servicios:
 - `migrator` (`factoria_migrator`): servicio de ejecución única que aplica las migraciones, ejecuta el seed y termina con código `0`.
 - `simulator` (`factoria_app`): inicia la simulación.
 - `api` (`factoria_api`): expone FastAPI en el puerto 8000.
+- `qdrant` (`factoria_qdrant`): base de datos vectorial Qdrant `v1.20.2` con volumen persistente, healthcheck y dashboard en el puerto 6333.
+- `ingestor` (`factoria_ingestor`): servicio de ejecución única que vectoriza el catálogo rico e indexa las 165 fichas en la colección `factoria_alarms_kb`.
 
 Orden de arranque:
 
@@ -211,21 +216,26 @@ db (healthy)
 migrator: alembic upgrade head → python -m src.storage.seed.seed → exit 0
      ↓
 simulator (python main.py)  y  api (uvicorn)
+
+qdrant (healthy)
+     ↓
+ingestor: python -m src.ingestion → exit 0
 ```
 
-`simulator` y `api` solo arrancan cuando `migrator` ha terminado correctamente (`service_completed_successfully`). Si la migración o el seed fallan, ninguno de los dos se inicia.
+`simulator` y `api` solo arrancan cuando `migrator` ha terminado correctamente (`service_completed_successfully`). Si la migración o el seed fallan, ninguno de los dos se inicia. Ningún servicio depende de `ingestor`: si falla, la planta sigue funcionando.
 
 ### 3. Comprobar servicios y logs
 
 ```bash
 docker compose ps -a
 docker compose logs migrator
+docker compose logs ingestor
 docker compose logs --tail=100 simulator
 docker compose logs -f api
 docker compose logs -f simulator
 ```
 
-En `docker compose ps -a`, `factoria_migrator` debe aparecer como `Exited (0)`.
+En `docker compose ps -a`, `factoria_migrator` y `factoria_ingestor` deben aparecer como `Exited (0)` y `factoria_qdrant` como `Up (healthy)`.
 
 Un seed repetido y sin cambios debe mostrar:
 
@@ -250,6 +260,31 @@ docker compose down -v
 ```
 
 > `down -v` elimina todo el contenido de PostgreSQL. Úsalo únicamente cuando quieras borrar deliberadamente los datos.
+
+## Base de conocimiento vectorial (Qdrant)
+
+El servicio `ingestor` ejecuta `assistant/src/ingestion/`:
+
+1. Lee `data/alarm_catalogs/catalogo_completo_alarmas.json`.
+2. Compone para cada ficha un texto con nombre, máquina, componente, descripción, causas probables, palabras clave y pasos de resolución.
+3. Lo vectoriza con el modelo de embeddings configurado (`text-embedding-3-small`, 1536 dimensiones, distancia coseno).
+4. Guarda cada ficha como un punto de `factoria_alarms_kb`, con la ficha completa, `sensor_type` y `content_hash` en el payload.
+
+Cada punto usa un identificador UUIDv5 derivado de `alarm_id`, así que repetir la ingesta nunca duplica puntos. Además, solo se vectorizan las fichas nuevas o cuyo `content_hash` ha cambiado: una segunda ejecución sin cambios no llama a OpenAI y muestra:
+
+```text
+'created': 0, 'updated': 0, 'unchanged': 165, 'points_in_collection': 165
+```
+
+Índices de payload para búsquedas filtradas: `machine_id`, `alarm_code`, `sensor_type`, `severity` y `required_profile` (`keyword`), y `loto_required` (`bool`).
+
+- Dashboard: [http://localhost:6333/dashboard](http://localhost:6333/dashboard).
+- Ingesta manual desde el host, con Qdrant arrancado:
+
+```bash
+cd assistant
+QDRANT_URL=http://localhost:6333 PYTHONPATH=. uv run python -m src.ingestion
+```
 
 ## Comprobación funcional mediante la API
 
@@ -339,7 +374,7 @@ PYTHONPATH=. \
 uv run pytest -q
 ```
 
-Para el servicio del asistente (`assistant/`):
+Para el servicio del asistente (`assistant/`), con 8 pruebas que incluyen la ingesta en Qdrant en memoria y un vectorizador de prueba, sin OpenAI ni Docker:
 
 ```bash
 cd assistant
@@ -370,7 +405,7 @@ factoria/
 │   │   ├── api/
 │   │   ├── config/
 │   │   ├── graph/
-│   │   ├── ingestion/
+│   │   ├── ingestion/              # Ingesta idempotente del catálogo en Qdrant
 │   │   ├── retrieval/
 │   │   └── schemas/
 │   ├── tests/
@@ -410,7 +445,8 @@ factoria/
 
 ## Limitaciones actuales
 
-- La ficha técnica enriquecida se persiste en PostgreSQL, pero todavía no se indexa en Qdrant. Los campos del JSON que no van a PostgreSQL (`trigger_condition`, impactos, `keywords`, `rag_search_query`, etc.) solo se usarán en la ingesta vectorial.
+- La ingesta en Qdrant no elimina los puntos de alarmas retiradas del catálogo, igual que el seed con las definiciones.
+- La ingesta necesita `OPENAI_API_KEY` aunque no haya fichas pendientes de vectorizar.
 - El simulador representa señales lógicas y no se comunica todavía con un PLC, MQTT u OPC-UA real.
 - Solo se admiten las severidades `ERROR` y `CRITICAL_ERROR` definidas por el importador.
 - El seed no elimina ni desactiva automáticamente una definición retirada de un CSV.
