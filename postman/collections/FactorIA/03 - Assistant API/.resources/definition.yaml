@@ -1,0 +1,4 @@
+$kind: collection
+name: 03 - Assistant API
+description: Endpoints de assistant-api (health, modo de operación, Copiloto SSE y órdenes de trabajo).
+order: 3000

@@ -1,0 +1,5 @@
+$kind: http-request
+name: Estado de Planta
+order: 1000
+method: GET
+url: '{{plant_api_url}}/status'

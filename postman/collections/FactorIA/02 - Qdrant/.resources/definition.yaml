@@ -1,0 +1,4 @@
+$kind: collection
+name: 02 - Qdrant
+description: Inspección directa de la colección vectorial factoria_alarms_kb.
+order: 2000

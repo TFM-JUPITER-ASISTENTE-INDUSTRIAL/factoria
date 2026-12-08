@@ -1,0 +1,5 @@
+$kind: http-request
+name: Listar Work Orders
+order: 7000
+method: GET
+url: '{{assistant_api_url}}/assistant/work-orders'

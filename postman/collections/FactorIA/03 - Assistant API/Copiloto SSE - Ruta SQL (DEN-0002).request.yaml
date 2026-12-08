@@ -1,0 +1,14 @@
+$kind: http-request
+name: Copiloto SSE - Ruta SQL (DEN-0002)
+order: 5000
+method: POST
+url: '{{assistant_api_url}}/assistant/chat/stream'
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "message": "Cómo resuelvo la alarma DEN-0002?"
+    }

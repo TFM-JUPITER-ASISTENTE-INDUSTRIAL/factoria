@@ -1,0 +1,5 @@
+$kind: http-request
+name: Detalle de Alarma
+order: 6000
+method: GET
+url: '{{plant_api_url}}/alarms/{{alarm_id}}'

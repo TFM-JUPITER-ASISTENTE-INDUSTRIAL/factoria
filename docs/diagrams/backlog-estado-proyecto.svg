@@ -1,0 +1,301 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="100%" role="img" aria-label="FactorIA — Estado del Proyecto y Backlog Actualizado">
+  <defs>
+    <linearGradient id="progress-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#00D4FF"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .bg { fill: #0B1220; }
+    .panel { fill: #0F172A; stroke: #334155; stroke-width: 1.5; rx: 12; }
+    .title { font: 700 22px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .subtitle { font: 400 13px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .section-title { font: 700 13px Inter, system-ui, -apple-system, sans-serif; letter-spacing: 0.05em; fill: #E2E8F0; }
+    .section-sub { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+
+    /* KPI Pills */
+    .kpi-green { fill: #0D2E26; stroke: #34D399; stroke-width: 1.4; rx: 8; }
+    .kpi-cyan { fill: #0E293B; stroke: #00D4FF; stroke-width: 1.4; rx: 8; }
+    .kpi-blue { fill: #132238; stroke: #1463FF; stroke-width: 1.4; rx: 8; }
+    .kpi-label { font: 700 11px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .kpi-sub { font: 400 10px Inter, system-ui, -apple-system, sans-serif; fill: #CBD5E1; }
+
+    /* Task Cards */
+    .card-done { fill: #0F2422; stroke: #34D399; stroke-width: 1.4; rx: 8; }
+    .card-pr { fill: #261C12; stroke: #FF8A00; stroke-width: 1.6; rx: 8; }
+    .card-wip { fill: #11263B; stroke: #00D4FF; stroke-width: 1.6; rx: 8; }
+    .card-todo { fill: #131E33; stroke: #334155; stroke-width: 1.2; rx: 8; }
+
+    .task-id { font: 700 11px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .task-title { font: 600 11.5px Inter, system-ui, -apple-system, sans-serif; fill: #E2E8F0; }
+    .task-meta { font: 400 10.5px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+
+    /* Status Badges */
+    .badge-done { fill: #064E3B; stroke: #34D399; stroke-width: 1; rx: 5; }
+    .badge-done-txt { font: 700 9.5px Inter, system-ui, -apple-system, sans-serif; fill: #6EE7B7; }
+    .badge-pr { fill: #431407; stroke: #FF8A00; stroke-width: 1; rx: 5; }
+    .badge-pr-txt { font: 700 9.5px Inter, system-ui, -apple-system, sans-serif; fill: #FDBA74; }
+    .badge-wip { fill: #083344; stroke: #00D4FF; stroke-width: 1; rx: 5; }
+    .badge-wip-txt { font: 700 9.5px Inter, system-ui, -apple-system, sans-serif; fill: #67E8F9; }
+    .badge-todo { fill: #1E293B; stroke: #475569; stroke-width: 1; rx: 5; }
+    .badge-todo-txt { font: 600 9.5px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+
+    /* Timeline */
+    .tl-title { font: 700 11.5px Inter, system-ui, -apple-system, sans-serif; fill: #F8FAFC; }
+    .tl-sub { font: 400 10.5px Inter, system-ui, -apple-system, sans-serif; fill: #94A3B8; }
+    .footer-title { font: 700 11px Inter, system-ui, -apple-system, sans-serif; fill: #38BDF8; }
+    .footer-txt { font: 400 11px Inter, system-ui, -apple-system, sans-serif; fill: #CBD5E1; }
+  </style>
+
+  <!-- Fondo -->
+  <rect class="bg" x="0" y="0" width="1280" height="820" rx="14"/>
+
+  <!-- Cabecera -->
+  <text class="title" x="30" y="42">FactorIA — Estado del Proyecto y Backlog (01 Dic 2026)</text>
+  <text class="subtitle" x="30" y="64">Copiloto + Simulación Autónoma HITL · Equipo: Daniel Aguilera, Luis Torres y Nitin Babani</text>
+
+  <!-- KPIs superiores -->
+  <rect class="kpi-green" x="740" y="22" width="165" height="48"/>
+  <text class="kpi-label" x="822" y="42" text-anchor="middle">HITO 1: COMPLETADO</text>
+  <text class="kpi-sub" x="822" y="59" text-anchor="middle">Cerrado 28 Nov · main b666569</text>
+
+  <rect class="kpi-cyan" x="917" y="22" width="175" height="48"/>
+  <text class="kpi-label" x="1004" y="42" text-anchor="middle">6 / 18 TAREAS HECHAS</text>
+  <text class="kpi-sub" x="1004" y="59" text-anchor="middle">1 en PR (#13) · 1 en curso</text>
+
+  <rect class="kpi-blue" x="1104" y="22" width="146" height="48"/>
+  <text class="kpi-label" x="1177" y="42" text-anchor="middle">CI EN VERDE</text>
+  <text class="kpi-sub" x="1177" y="59" text-anchor="middle">45/45 tests · Ruff 0 avisos</text>
+
+  <!-- Barra de Roadmap / Hitos -->
+  <rect class="panel" x="30" y="86" width="1220" height="94"/>
+  <text class="section-title" x="48" y="108">ROADMAP DE ENTREGAS (NOV 2026 – FEB 2027)</text>
+
+  <!-- Línea base timeline -->
+  <line x1="110" y1="132" x2="1170" y2="132" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <!-- Progreso completado + actual -->
+  <line x1="110" y1="132" x2="465" y2="132" stroke="url(#progress-grad)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Hito 0 -->
+  <circle cx="110" cy="132" r="8" fill="#34D399"/>
+  <text class="tl-title" x="110" y="154" text-anchor="middle">Hito 0 · 05 Nov</text>
+  <text class="tl-sub" x="110" y="169" text-anchor="middle">Planta Base (PR #4)</text>
+
+  <!-- Hito 1 -->
+  <circle cx="375" cy="132" r="9" fill="#34D399" stroke="#0B1220" stroke-width="2"/>
+  <text class="tl-title" x="375" y="154" text-anchor="middle">Hito 1 · 01 Dic</text>
+  <text class="tl-sub" x="375" y="169" text-anchor="middle">ADRs, CI &amp; Datos (PR #12)</text>
+
+  <!-- Hito intermedio 22 Dic -->
+  <circle cx="640" cy="132" r="8" fill="#00D4FF" stroke="#0B1220" stroke-width="2"/>
+  <text class="tl-title" x="640" y="154" text-anchor="middle">Checkpoint · 22 Dic</text>
+  <text class="tl-sub" x="640" y="169" text-anchor="middle">Integración Backend + Qdrant</text>
+
+  <!-- Hito 2 -->
+  <circle cx="905" cy="132" r="8" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+  <text class="tl-title" x="905" y="154" text-anchor="middle">Hito 2 · 19 Ene</text>
+  <text class="tl-sub" x="905" y="169" text-anchor="middle">MVP HMI + E2E + AWS</text>
+
+  <!-- Hito 3 / Release -->
+  <circle cx="1170" cy="132" r="8" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+  <text class="tl-title" x="1170" y="154" text-anchor="middle">Hito 3 · 09 Feb → v1.0 (16 Feb)</text>
+  <text class="tl-sub" x="1170" y="169" text-anchor="middle">Evaluación, Memoria &amp; Demo</text>
+
+  <!-- ==================== COLUMNA 1: SPRINT 1 ==================== -->
+  <rect class="panel" x="30" y="196" width="290" height="532"/>
+  <text class="section-title" x="46" y="220">SPRINT 1 · ARQUITECTURA &amp; CI</text>
+  <text class="section-sub" x="46" y="236">26 Nov – 01 Dic · Hito 1 (100%)</text>
+  <line x1="46" y1="246" x2="304" y2="246" stroke="#334155" stroke-width="1"/>
+
+  <!-- JUP-01 -->
+  <rect class="card-done" x="44" y="260" width="262" height="72"/>
+  <text class="task-id" x="56" y="280">JUP-01</text>
+  <rect class="badge-done" x="216" y="268" width="78" height="18"/>
+  <text class="badge-done-txt" x="255" y="280" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="56" y="299">ADRs (001–005) y Arquitectura SVG</text>
+  <text class="task-meta" x="56" y="317">Owner: Daniel · Contratos y Docs-as-Code</text>
+
+  <!-- JUP-02 -->
+  <rect class="card-done" x="44" y="344" width="262" height="72"/>
+  <text class="task-id" x="56" y="364">JUP-02</text>
+  <rect class="badge-done" x="216" y="352" width="78" height="18"/>
+  <text class="badge-done-txt" x="255" y="364" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="56" y="383">Higiene Git e __init__.py en API</text>
+  <text class="task-meta" x="56" y="401">Owner: Daniel · Repo limpio y .gitignore</text>
+
+  <!-- JUP-03 -->
+  <rect class="card-done" x="44" y="428" width="262" height="72"/>
+  <text class="task-id" x="56" y="448">JUP-03</text>
+  <rect class="badge-done" x="216" y="436" width="78" height="18"/>
+  <text class="badge-done-txt" x="255" y="448" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="56" y="467">CI con Ruff (0 errores) y pytest</text>
+  <text class="task-meta" x="56" y="485">Owner: Nitin / Daniel · PR #5 y PR #7</text>
+
+  <!-- Nota resumen Sprint 1 -->
+  <rect x="44" y="518" width="262" height="192" fill="#0B1324" stroke="#1E293B" stroke-width="1" rx="8"/>
+  <text class="task-id" x="58" y="542" fill="#34D399">Base consolidada en main:</text>
+  <text class="task-meta" x="58" y="564">• 5 ADRs aceptados (Qdrant, LangGraph,</text>
+  <text class="task-meta" x="58" y="580">  React/TS, Docs-as-Code)</text>
+  <text class="task-meta" x="58" y="602">• Alcance MVP: Máquinas y Averías</text>
+  <text class="task-meta" x="58" y="624">• Esqueleto assistant/ + contratos</text>
+  <text class="task-meta" x="58" y="640">  WorkOrder alineados (PR #8 y #12)</text>
+  <text class="task-meta" x="58" y="662">• Flujo estricto de ramas y PRs en CI</text>
+  <text class="task-meta" x="58" y="684">• 43 tests raíz + 2 tests assistant</text>
+
+  <!-- ==================== COLUMNA 2: SPRINT 2A ==================== -->
+  <rect class="panel" x="340" y="196" width="290" height="532"/>
+  <text class="section-title" x="356" y="220">SPRINT 2A · DATOS, QDRANT &amp; IA</text>
+  <text class="section-sub" x="356" y="236">02 – 22 Dic · Backend en paralelo</text>
+  <line x1="356" y1="246" x2="614" y2="246" stroke="#334155" stroke-width="1"/>
+
+  <!-- JUP-04 -->
+  <rect class="card-done" x="354" y="256" width="262" height="58"/>
+  <text class="task-id" x="366" y="274">JUP-04</text>
+  <rect class="badge-done" x="526" y="262" width="78" height="17"/>
+  <text class="badge-done-txt" x="565" y="274" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="366" y="292">Servicio migrator one-shot (PR #9)</text>
+  <text class="task-meta" x="366" y="307">Owner: Luis · Alembic + seed desacoplado</text>
+
+  <!-- JUP-05 -->
+  <rect class="card-done" x="354" y="322" width="262" height="58"/>
+  <text class="task-id" x="366" y="340">JUP-05</text>
+  <rect class="badge-done" x="526" y="328" width="78" height="17"/>
+  <text class="badge-done-txt" x="565" y="340" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="366" y="358">Catálogo rico 165 alarmas (PR #10)</text>
+  <text class="task-meta" x="366" y="373">Owner: Luis · JSON validado vs 5 CSV</text>
+
+  <!-- JUP-06 -->
+  <rect class="card-done" x="354" y="388" width="262" height="58"/>
+  <text class="task-id" x="366" y="406">JUP-06</text>
+  <rect class="badge-done" x="526" y="394" width="78" height="17"/>
+  <text class="badge-done-txt" x="565" y="406" text-anchor="middle">COMPLETADO</text>
+  <text class="task-title" x="366" y="424">Postgres + GET /alarm-definitions (PR #11)</text>
+  <text class="task-meta" x="366" y="439">Owner: Luis · Seguridad, LOTO y pasos</text>
+
+  <!-- JUP-07 -->
+  <rect class="card-pr" x="354" y="454" width="262" height="58"/>
+  <text class="task-id" x="366" y="472">JUP-07</text>
+  <rect class="badge-pr" x="526" y="460" width="78" height="17"/>
+  <text class="badge-pr-txt" x="565" y="472" text-anchor="middle">EN PR #13</text>
+  <text class="task-title" x="366" y="490">Qdrant + ingesta UUIDv5 idempotente</text>
+  <text class="task-meta" x="366" y="505">Owner: Luis · CI en verde, lista para review</text>
+
+  <!-- JUP-08 -->
+  <rect class="card-wip" x="354" y="520" width="262" height="62"/>
+  <text class="task-id" x="366" y="538">JUP-08</text>
+  <rect class="badge-wip" x="526" y="526" width="78" height="17"/>
+  <text class="badge-wip-txt" x="565" y="538" text-anchor="middle">EN CURSO</text>
+  <text class="task-title" x="366" y="556">assistant-api + Router SQL/RAG + SSE</text>
+  <text class="task-meta" x="366" y="572">Owner: Daniel · Esqueleto en main, lógica ahora</text>
+
+  <!-- JUP-09 -->
+  <rect class="card-todo" x="354" y="590" width="262" height="62"/>
+  <text class="task-id" x="366" y="608">JUP-09</text>
+  <rect class="badge-todo" x="526" y="596" width="78" height="17"/>
+  <text class="badge-todo-txt" x="565" y="608" text-anchor="middle">PENDIENTE</text>
+  <text class="task-title" x="366" y="626">LangGraph Autónomo + interrupt() HITL</text>
+  <text class="task-meta" x="366" y="642">Owner: Daniel · Bloqueo CRITICAL_ERROR</text>
+
+  <!-- JUP-10 -->
+  <rect class="card-todo" x="354" y="660" width="262" height="58"/>
+  <text class="task-id" x="366" y="678">JUP-10</text>
+  <rect class="badge-todo" x="526" y="666" width="78" height="17"/>
+  <text class="badge-todo-txt" x="565" y="678" text-anchor="middle">PENDIENTE</text>
+  <text class="task-title" x="366" y="696">Logging JSON (trace_id, latencia, tokens)</text>
+  <text class="task-meta" x="366" y="711">Owner: Nitin / Daniel · Trazabilidad</text>
+
+  <!-- ==================== COLUMNA 3: SPRINT 2B ==================== -->
+  <rect class="panel" x="650" y="196" width="290" height="532"/>
+  <text class="section-title" x="666" y="220">SPRINT 2B · HMI, E2E &amp; AWS</text>
+  <text class="section-sub" x="666" y="236">23 Dic – 19 Ene · Hito 2</text>
+  <line x1="666" y1="246" x2="924" y2="246" stroke="#334155" stroke-width="1"/>
+
+  <!-- JUP-11 -->
+  <rect class="card-todo" x="664" y="260" width="262" height="78"/>
+  <text class="task-id" x="676" y="280">JUP-11</text>
+  <rect class="badge-todo" x="836" y="268" width="78" height="18"/>
+  <text class="badge-todo-txt" x="875" y="280" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="676" y="300">Scaffold frontend/ React + TS + Tailwind</text>
+  <text class="task-meta" x="676" y="318">Owner: Daniel · Estado vivo de 5 máquinas</text>
+
+  <!-- JUP-12 -->
+  <rect class="card-todo" x="664" y="350" width="262" height="78"/>
+  <text class="task-id" x="676" y="370">JUP-12</text>
+  <rect class="badge-todo" x="836" y="358" width="78" height="18"/>
+  <text class="badge-todo-txt" x="875" y="370" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="676" y="390">Centro Orquestación + Bandeja HITL</text>
+  <text class="task-meta" x="676" y="408">Owner: Daniel / Luis · Aprobación CRITICAL</text>
+
+  <!-- JUP-13 -->
+  <rect class="card-todo" x="664" y="440" width="262" height="78"/>
+  <text class="task-id" x="676" y="460">JUP-13</text>
+  <rect class="badge-todo" x="836" y="448" width="78" height="18"/>
+  <text class="badge-todo-txt" x="875" y="460" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="676" y="480">Chat Copiloto SSE + Checklist LOTO</text>
+  <text class="task-meta" x="676" y="498">Owner: Daniel / Nitin · Fuentes y perfil</text>
+
+  <!-- JUP-14 -->
+  <rect class="card-todo" x="664" y="530" width="262" height="78"/>
+  <text class="task-id" x="676" y="550">JUP-14</text>
+  <rect class="badge-todo" x="836" y="538" width="78" height="18"/>
+  <text class="badge-todo-txt" x="875" y="550" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="676" y="570">Suite de Pruebas E2E Integrada</text>
+  <text class="task-meta" x="676" y="588">Owner: Nitin / Luis · plant + qdrant + assistant</text>
+
+  <!-- JUP-15 -->
+  <rect class="card-todo" x="664" y="620" width="262" height="82"/>
+  <text class="task-id" x="676" y="640">JUP-15</text>
+  <rect class="badge-todo" x="836" y="628" width="78" height="18"/>
+  <text class="badge-todo-txt" x="875" y="640" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="676" y="660">Despliegue Cloud en AWS</text>
+  <text class="task-meta" x="676" y="678">Owner: Equipo · Stack Docker reproducible</text>
+
+  <!-- ==================== COLUMNA 4: SPRINT 3 ==================== -->
+  <rect class="panel" x="960" y="196" width="290" height="532"/>
+  <text class="section-title" x="976" y="220">SPRINT 3 · EVAL &amp; RELEASE v1.0</text>
+  <text class="section-sub" x="976" y="236">20 Ene – 16 Feb · Cierre</text>
+  <line x1="976" y1="246" x2="1234" y2="246" stroke="#334155" stroke-width="1"/>
+
+  <!-- JUP-16 -->
+  <rect class="card-todo" x="974" y="260" width="262" height="94"/>
+  <text class="task-id" x="986" y="280">JUP-16</text>
+  <rect class="badge-todo" x="1146" y="268" width="78" height="18"/>
+  <text class="badge-todo-txt" x="1185" y="280" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="986" y="302">Evaluación Empírica RAG &amp; Guardrails</text>
+  <text class="task-meta" x="986" y="320">Owner: Nitin · Recall@K, MRR, latencia p95,</text>
+  <text class="task-meta" x="986" y="336">coste y 0% fugas HITL en CRITICAL_ERROR</text>
+
+  <!-- JUP-17 -->
+  <rect class="card-todo" x="974" y="368" width="262" height="94"/>
+  <text class="task-id" x="986" y="388">JUP-17</text>
+  <rect class="badge-todo" x="1146" y="376" width="78" height="18"/>
+  <text class="badge-todo-txt" x="1185" y="388" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="986" y="410">Memoria Técnica Consolidada</text>
+  <text class="task-meta" x="986" y="428">Owner: Equipo · ≤ 20 págs. (arquitectura,</text>
+  <text class="task-meta" x="986" y="444">IA, AI Act, DevOps y métricas)</text>
+
+  <!-- JUP-18 -->
+  <rect class="card-todo" x="974" y="476" width="262" height="94"/>
+  <text class="task-id" x="986" y="496">JUP-18</text>
+  <rect class="badge-todo" x="1146" y="484" width="78" height="18"/>
+  <text class="badge-todo-txt" x="1185" y="496" text-anchor="middle">PLANIFICADO</text>
+  <text class="task-title" x="986" y="518">Vídeo Demo y Presentación Ejecutiva</text>
+  <text class="task-meta" x="986" y="536">Owner: Equipo · Code Freeze 09 Feb,</text>
+  <text class="task-meta" x="986" y="552">Demo 5–10 min y Release v1.0 el 16 Feb</text>
+
+  <!-- Caja de Foco Actual -->
+  <rect x="974" y="586" width="262" height="124" fill="#102038" stroke="#1463FF" stroke-width="1.4" rx="8"/>
+  <text class="task-id" x="988" y="610" fill="#60A5FA">FOCO INMEDIATO (ESTA SEMANA)</text>
+  <text class="task-meta" x="988" y="632" fill="#E2E8F0">1. Revisar y mergear PR #13 (Qdrant)</text>
+  <text class="task-meta" x="988" y="652" fill="#E2E8F0">2. Desarrollar JUP-08 / JUP-09 (LangGraph</text>
+  <text class="task-meta" x="988" y="668" fill="#E2E8F0">   Copiloto SSE + Simulación HITL)</text>
+  <text class="task-meta" x="988" y="688" fill="#E2E8F0">3. Arrancar JUP-10 (Logging JSON)</text>
+
+  <!-- Footer técnico -->
+  <rect class="panel" x="30" y="744" width="1220" height="54"/>
+  <text class="footer-title" x="48" y="766">DATOS MVP:</text>
+  <text class="footer-txt" x="128" y="766">5 máquinas · 5 PLCs · 81 sensores · 165 alarmas enriquecidas (103 CRITICAL_ERROR · 62 ERROR · 74 con bloqueo LOTO)</text>
+  <text class="footer-title" x="48" y="785">ARQUITECTURA:</text>
+  <text class="footer-txt" x="148" y="785">PostgreSQL 16 + Alembic · Qdrant · FastAPI + LangGraph (Router SQL vs RAG + HITL) · React/TS/Tailwind · Docker Compose + AWS</text>
+</svg>
