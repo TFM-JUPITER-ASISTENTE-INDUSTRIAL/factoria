@@ -1,8 +1,8 @@
 # Estado Actual del Proyecto (`STATUS.md`)
 
-> **Última actualización:** `2026-11-28`  
+> **Última actualización:** `2026-12-08`  
 > **Fase activa:** **Fase 2 y Fase 3 en paralelo (Sprint 2A — Datos Ricos, Qdrant y Núcleo LangGraph)**  
-> **Rama base `main`:** `461c9ae` (PR #11 mergeada; Hito 1 completado)  
+> **Rama base `main`:** `aef17de` (PR #13 mergeada; `JUP-07` completada)  
 > **Próximo hito:** **Martes `2026-12-22`** — Integración Backend (`plant-api` + Qdrant + `assistant-api`)
 
 ---
@@ -25,16 +25,16 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 
 ## 2. Estado Técnico Actual de `factorIA`
 
-| Aspecto | Estado Verificado (`2026-11-28`) |
+| Aspecto | Estado Verificado (`2026-12-08`) |
 | :--- | :--- |
 | **Repositorio remoto** | `git@github.com:TFM-JUPITER-ASISTENTE-INDUSTRIAL/factoria.git` |
-| **Rama base `main`** | `461c9ae` (*Merge PR #11 `feat/rich-alarm-definitions`*) |
+| **Rama base `main`** | `aef17de` (*Merge PR #13 `feat/qdrant-ingestion`*) |
 | **Tests unitarios** | **43/43 pasando** en raíz + **8/8 pasando** en `assistant/` (`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q`) |
 | **Calidad / CI** | Ruff `0` errores en raíz y `assistant/`; CI activo con jobs `tests`, `assistant-tests` y `lint` (PR #5 y PR #7). |
 | **Esquema BD / Alembic** | PostgreSQL 16 + SQLAlchemy 2.0, head `66497a22d88f` (ficha técnica enriquecida en `alarm_definitions`), aplicado por el servicio `migrator` |
 | **Datos maestros actuales** | 5 máquinas, 5 PLCs, 81 sensores y 165 definiciones con la ficha técnica enriquecida (seguridad, LOTO, resolución, reset, validación, perfil y tiempo estimado), expuesta en `GET /alarm-definitions` |
-| **Base vectorial (Qdrant)** | `qdrant/qdrant:v1.20.2` en Compose con healthcheck y volumen persistente. Colección `factoria_alarms_kb` con las 165 fichas (UUIDv5, 1536 dimensiones, coseno) e índices de payload sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile` y `loto_required`, cargada por el servicio `ingestor` (en revisión, `JUP-07`). |
-| **Servicio `assistant-api`** | Esqueleto inicializado en `assistant/` (PR #8): FastAPI (`/health`, `/assistant/autonomy/mode`), configuración tipada y contratos Pydantic (`WorkOrder` y `TechnicalProfile` alineados con `catalogo_completo_alarmas.json`). |
+| **Base vectorial (Qdrant)** | `qdrant/qdrant:v1.20.2` en Compose con healthcheck y volumen persistente. Colección `factoria_alarms_kb` con las 165 fichas (UUIDv5, 1536 dimensiones, coseno) e índices de payload sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile` y `loto_required`, cargada por el servicio `ingestor` (`JUP-07`). |
+| **Servicio `assistant-api`** | Esqueleto inicializado en `assistant/` (PR #8) y contratos sincronizados (PR #12): FastAPI (`/health`, `/assistant/autonomy/mode`), configuración tipada y contratos Pydantic (`WorkOrder` y `TechnicalProfile` con `IT_SERIALIZATION`, `loto_required` y `estimated_downtime_minutes`). |
 | **Higiene del repositorio** | `monitoring_log.json` eliminado e ignorado en `.gitignore`; `src/api/__init__.py` y `src/api/routes/__init__.py` versionados. |
 
 ---
@@ -47,6 +47,8 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 
 ## 4. Siguientes Acciones Inmediatas (Sprint 2A)
 
-1. **`JUP-07` (Luis):** En revisión. Servicios `qdrant` e `ingestor` en Compose e ingesta idempotente en `assistant/src/ingestion/`; la colección `factoria_alarms_kb` queda disponible para el retriever de `JUP-08`.
+1. **`JUP-07` (Luis — completada, PR #13):** Servicios `qdrant` e `ingestor` en Compose e ingesta idempotente en `assistant/src/ingestion/`; la colección `factoria_alarms_kb` queda disponible para el retriever de `JUP-08`.
 2. **`JUP-08` / `JUP-09` (Daniel):** Implementar cliente `plant-api`, retriever Qdrant, Router SQL/RAG y grafo LangGraph híbrido (Copiloto SSE + Simulación Autónoma con `interrupt()` en `CRITICAL_ERROR`).
 3. **`JUP-10` (Nitin):** Añadir logging estructurado JSON (`trace_id`, `mode`, `alarm_code`, `latency_ms`, `token_usage`) en `assistant-api` y preparar el banco de casos para `JUP-16`.
+
+> **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)
