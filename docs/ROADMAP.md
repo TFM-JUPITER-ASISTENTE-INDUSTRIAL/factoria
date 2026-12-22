@@ -12,6 +12,8 @@
 | `2027-02-09` | **Hito 3 — Code Freeze & Validación E2E** | Planificado | Evaluación empírica (RAG, guardrails, latencia, coste), observabilidad, cumplimiento AI Act / seguridad industrial y demo ensayada. |
 | `2027-02-16` | **Release v1.0 — Presentación de Producto** | Objetivo final | Entrega completa de código, contenedores Docker, documentación técnica consolidada y demostración ejecutiva en vivo. |
 
+![Cronograma de tareas pendientes](diagrams/cronograma-tareas-pendientes.svg)
+
 ---
 
 ## 2. Requisitos y Entregables Técnicos del Producto

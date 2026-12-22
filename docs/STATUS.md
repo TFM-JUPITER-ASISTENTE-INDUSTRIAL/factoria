@@ -52,4 +52,5 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 3. **`JUP-09` (Daniel — implementada en `feat/assistant-autonomous-hitl`):** Grafo LangGraph de Simulación Autónoma con subagentes por perfil, `interrupt()` obligatorio en `CRITICAL_ERROR` y endpoints `diagnose`, `work-orders`, `approve` y `autonomy/tick`.
 4. **`JUP-10` (Nitin — siguiente):** Añadir logging estructurado JSON (`trace_id`, `mode`, `alarm_code`, `latency_ms`, `token_usage`) en `assistant-api` y preparar el banco de casos para `JUP-16`.
 
-> **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)
+> **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)  
+> **Cronograma de tareas pendientes:** [cronograma-tareas-pendientes.svg](diagrams/cronograma-tareas-pendientes.svg)
