@@ -389,8 +389,8 @@ La URL es necesaria para construir el engine durante los imports. Las pruebas us
 
 La interfaz operativa (`frontend/`) es una SPA en React + TypeScript + Tailwind CSS (Vite) con estética FactorIA:
 
-- **Zona 1 (operativa):** línea de 5 máquinas en orden de proceso (`DENESTER-01 → TERMOFORMADORA-01 → ESTUCHADORA-01 → SERIALIZADORA-01 → ENCAJADORA-01`), refresco automático cada 5s (con pausa y actualización manual) y panel de detalle con alarmas activas y sensores.
-- **Zonas 2 y 3 (preparadas):** contenedores para el Centro de Orquestación / aprobación HITL (`JUP-12`) y el Copiloto Conversacional en streaming SSE (`JUP-13`).
+- **Navegación por Topbar sin scroll vertical:** cabecera compacta con pestañas entre **Planta en Vivo** (operativa), **Orquestación · HITL** (`JUP-12`) y **Copiloto IA** (`JUP-13`).
+- **Planta en Vivo:** línea de 5 máquinas en orden de proceso (`DENESTER-01 → TERMOFORMADORA-01 → ESTUCHADORA-01 → SERIALIZADORA-01 → ENCAJADORA-01`), refresco automático cada 5s (con pausa y actualización manual) y panel de detalle con scroll interno para alarmas activas y sensores.
 - **Proxy inverso:** tanto Vite (`server.proxy` en desarrollo) como Nginx (`nginx.conf` en Docker) reenvían `/api/plant/` → `plant-api:8000` y `/api/assistant/` → `assistant-api:8001` (con `proxy_buffering off` para SSE). Así el navegador siempre llama al mismo origen sin CORS ni URLs fijas en el bundle.
 
 ### Con Docker Compose

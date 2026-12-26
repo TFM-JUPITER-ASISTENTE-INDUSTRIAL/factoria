@@ -2,7 +2,7 @@ import { Bot, ShieldCheck } from "lucide-react";
 
 export function OrchestrationPlaceholder() {
   return (
-    <section className="flex flex-col justify-between rounded-2xl border border-dashed border-[#334155] bg-[#0F172A]/70 p-4">
+    <section className="flex min-h-0 flex-1 flex-col justify-between rounded-2xl border border-dashed border-[#334155] bg-[#0F172A]/70 p-6">
       <div>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">

@@ -11,9 +11,10 @@
    - Creada la estructura desacoplada `types/` → `api/` → `hooks/` → `utils/` → `components/` con paleta oficial FactorIA (`#0B1220`, `#0F172A`, `#1463FF`, `#00D4FF`, `#FF8A00`).
    - Implementados los contratos espejo de `plant-api` (`AlarmStatus = "ACTIVE" | "SOLVED"`), `plantClient.ts` y `usePlantLive.ts` (refresco en paralelo cada `5s` con `AbortController`, pausa/reanudación, recarga manual y degradación elegante si `plant-api` no responde).
    - Añadida lógica pura en `src/utils/plantStatus.ts` para ordenar las 5 máquinas según el flujo físico de línea y derivar el estado visual `CRITICAL_ERROR` a partir de las alarmas activas.
-2. **Layout HMI en 3 zonas (`ADR-004`):**
-   - **Zona 1 operativa:** `HeaderBar` (KPIs de `/status`, estado de enlace y controles), `ProductionLine` (5 estaciones en serie) y `MachineDetailPanel` (alarmas activas priorizando críticas y tabla de sensores).
-   - **Zonas 2 y 3 preparadas:** placeholders desacoplados para `JUP-12` (Centro de Orquestación / HITL) y `JUP-13` (Chat Copiloto SSE).
+2. **Layout HMI en 3 zonas con navegación por Topbar (`ADR-004`):**
+   - `HeaderBar` compacta con KPIs de `/status`, estado de enlace, controles y pestañas para cambiar entre **Planta en Vivo**, **Orquestación · HITL** (`JUP-12`) y **Copiloto IA** (`JUP-13`) sin scroll global en desktop (`lg:h-screen lg:overflow-hidden`).
+   - **Planta en Vivo:** `ProductionLine` (5 estaciones en serie) y `MachineDetailPanel` ocupando el alto restante con scroll interno para alarmas activas (priorizando críticas) y tabla de sensores.
+   - **Orquestación y Copiloto:** placeholders desacoplados listos para `JUP-12` y `JUP-13`.
 3. **Contenedor multi-stage, Nginx proxy y CI:**
    - `frontend/Dockerfile` (`node:22-alpine` → `nginx:1.27-alpine`) y `frontend/nginx.conf` con proxy inverso `/api/plant/` → `api:8000` y `/api/assistant/` → `assistant-api:8001` (`proxy_buffering off` para SSE), reflejado en `vite.config.ts` para desarrollo local.
    - Servicio `frontend` (`3000:80`) integrado en `docker-compose.yml` y job `frontend-build` (`npm ci`, `typecheck`, `test`, `build`) añadido en `.github/workflows/ci.yml`.

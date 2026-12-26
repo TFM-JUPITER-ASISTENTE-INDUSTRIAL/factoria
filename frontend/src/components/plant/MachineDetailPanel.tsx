@@ -36,8 +36,8 @@ export function MachineDetailPanel({ viewModel }: MachineDetailPanelProps) {
   const { machine, activeAlarms, derivedStatus } = viewModel;
 
   return (
-    <section className="rounded-2xl border border-[#24324A] bg-[#0F172A] p-4 shadow-md shadow-black/20">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-3">
+    <section className="flex min-h-0 flex-1 flex-col rounded-2xl border border-[#24324A] bg-[#0F172A] p-3.5 shadow-md shadow-black/20">
+      <div className="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#1E293B] pb-2.5">
         <div>
           <h3 className="text-base font-bold text-slate-50">
             {machine.name}{" "}
@@ -57,10 +57,10 @@ export function MachineDetailPanel({ viewModel }: MachineDetailPanelProps) {
         </span>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3.5 lg:grid-cols-2">
         {/* Alarmas Activas */}
-        <div className="rounded-xl border border-[#1E293B] bg-[#0B1220]/70 p-3.5">
-          <div className="mb-3 flex items-center gap-2">
+        <div className="flex min-h-0 flex-col rounded-xl border border-[#1E293B] bg-[#0B1220]/70 p-3">
+          <div className="mb-2.5 flex shrink-0 items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-[#FF8A00]" />
             <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase">
               Alarmas Activas
@@ -76,7 +76,7 @@ export function MachineDetailPanel({ viewModel }: MachineDetailPanelProps) {
               </span>
             </div>
           ) : (
-            <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
+            <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto pr-1">
               {activeAlarms.map((alarm) => {
                 const critical = isCriticalSeverity(alarm.severity);
                 return (
@@ -134,15 +134,15 @@ export function MachineDetailPanel({ viewModel }: MachineDetailPanelProps) {
         </div>
 
         {/* Sensores de la máquina */}
-        <div className="rounded-xl border border-[#1E293B] bg-[#0B1220]/70 p-3.5">
-          <div className="mb-3 flex items-center gap-2">
+        <div className="flex min-h-0 flex-col rounded-xl border border-[#1E293B] bg-[#0B1220]/70 p-3">
+          <div className="mb-2.5 flex shrink-0 items-center gap-2">
             <Cpu className="h-4 w-4 text-[#00D4FF]" />
             <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase">
               Sensores ({machine.sensors.length})
             </h4>
           </div>
 
-          <div className="max-h-72 overflow-y-auto rounded-lg border border-[#1E293B]">
+          <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-[#1E293B]">
             <table className="w-full text-left text-xs">
               <thead className="sticky top-0 bg-[#131E33] text-[10px] font-bold tracking-wider text-slate-300 uppercase">
                 <tr>

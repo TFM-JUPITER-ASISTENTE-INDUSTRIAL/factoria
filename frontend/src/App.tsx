@@ -1,7 +1,7 @@
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { HeaderBar } from "./components/layout/HeaderBar";
+import { HeaderBar, type HmiTab } from "./components/layout/HeaderBar";
 import { CopilotPlaceholder } from "./components/placeholders/CopilotPlaceholder";
 import { OrchestrationPlaceholder } from "./components/placeholders/OrchestrationPlaceholder";
 import { MachineDetailPanel } from "./components/plant/MachineDetailPanel";
@@ -24,6 +24,7 @@ export default function App() {
     refreshNow,
   } = usePlantLive(5000);
 
+  const [activeTab, setActiveTab] = useState<HmiTab>("plant");
   const [selectedMachineId, setSelectedMachineId] = useState<number | null>(
     null,
   );
@@ -60,7 +61,7 @@ export default function App() {
   ).length;
 
   return (
-    <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-4 px-4 py-4 md:px-6 md:py-5">
+    <div className="mx-auto flex min-h-screen max-w-[1440px] flex-col gap-3 px-4 py-3 lg:h-screen lg:overflow-hidden md:px-5">
       <HeaderBar
         status={factoryStatus}
         criticalAlarmsCount={criticalAlarmsCount}
@@ -68,6 +69,8 @@ export default function App() {
         isPaused={isPaused}
         isRefreshing={isRefreshing}
         lastUpdatedAt={lastUpdatedAt}
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
         onTogglePause={togglePause}
         onRefresh={refreshNow}
       />
@@ -75,7 +78,7 @@ export default function App() {
       {error && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-xl border border-red-500/40 bg-red-950/35 px-4 py-2.5 text-xs text-red-200"
+          className="flex shrink-0 items-center gap-2.5 rounded-xl border border-red-500/40 bg-red-950/35 px-4 py-2 text-xs text-red-200"
         >
           <AlertTriangle className="h-4 w-4 shrink-0 text-red-400" />
           <span>
@@ -93,20 +96,22 @@ export default function App() {
           </p>
         </div>
       ) : (
-        <>
-          <ProductionLine
-            machines={machines}
-            selectedMachineId={selectedMachineId}
-            onSelectMachine={setSelectedMachineId}
-          />
+        <main className="flex min-h-0 flex-1 flex-col gap-3">
+          {activeTab === "plant" && (
+            <>
+              <ProductionLine
+                machines={machines}
+                selectedMachineId={selectedMachineId}
+                onSelectMachine={setSelectedMachineId}
+              />
+              <MachineDetailPanel viewModel={selectedViewModel} />
+            </>
+          )}
 
-          <MachineDetailPanel viewModel={selectedViewModel} />
+          {activeTab === "orchestration" && <OrchestrationPlaceholder />}
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <OrchestrationPlaceholder />
-            <CopilotPlaceholder />
-          </div>
-        </>
+          {activeTab === "copilot" && <CopilotPlaceholder />}
+        </main>
       )}
     </div>
   );

@@ -15,15 +15,15 @@ export function ProductionLine({
   onSelectMachine,
 }: ProductionLineProps) {
   return (
-    <section className="rounded-2xl border border-[#24324A] bg-[#0F172A] p-4 shadow-md shadow-black/20">
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
+    <section className="shrink-0 rounded-2xl border border-[#24324A] bg-[#0F172A] p-3.5 shadow-md shadow-black/20">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Layers className="h-4 w-4 text-[#00D4FF]" />
-          <h2 className="text-sm font-bold tracking-wide text-slate-100 uppercase">
-            Zona 1 · Línea de Producción en Vivo
+          <h2 className="text-xs font-bold tracking-wide text-slate-100 uppercase">
+            Línea de Producción en Vivo
           </h2>
         </div>
-        <span className="text-xs text-slate-400">
+        <span className="text-[11px] text-slate-400">
           Haz clic en una estación para inspeccionar alarmas activas y sensores
         </span>
       </div>
