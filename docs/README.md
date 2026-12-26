@@ -15,8 +15,8 @@ Documentación de arquitectura, decisiones técnicas, estado del proyecto y plan
 
 ## Mantenimiento de la Documentación
 
-Al cerrar un hito técnico, revisar una decisión o abrir un sprint:
+Para evitar ramas y PRs dedicadas únicamente a sincronizar documentación tras cada merge a `main`:
 
-1. Actualizar el estado y los próximos pasos en [STATUS.md](STATUS.md).
-2. Registrar los avances relevantes en [BITACORA.md](BITACORA.md) (orden cronológico inverso).
-3. Mantener actualizados [adr/README.md](adr/README.md), [ARQUITECTURA.md](ARQUITECTURA.md) y [BACKLOG.md](BACKLOG.md) cuando cambie algún contrato o tarea.
+1. **Al iniciar cualquier nueva tarea `JUP-XX` tras un merge a `main`**, el **primer paso dentro de la propia rama de la feature** es actualizar [STATUS.md](STATUS.md), [BACKLOG.md](BACKLOG.md), [ROADMAP.md](ROADMAP.md) y [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg) reflejando el estado real de `main`.
+2. **Al cerrar un hito técnico o completar la tarea en la PR**, registrar los avances relevantes en [BITACORA.md](BITACORA.md) (orden cronológico inverso) y marcar la tarea correspondiente en la misma rama antes de abrir la PR.
+3. Mantener actualizados [adr/README.md](adr/README.md), [ARQUITECTURA.md](ARQUITECTURA.md) y el `README.md` raíz cuando cambie algún contrato, servicio o comando.

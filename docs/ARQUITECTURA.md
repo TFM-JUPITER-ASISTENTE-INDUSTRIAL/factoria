@@ -130,6 +130,7 @@ factorIA/
 | `GET` | `/assistant/work-orders` | Listado de órdenes despachadas y pendientes de aprobación humana (`PENDING_APPROVAL`). |
 | `POST` | `/assistant/work-orders/{work_order_id}/approve` | Reanuda el grafo LangGraph pausado (HITL) y resuelve la alarma en `plant-api` (o rechaza). |
 | `GET`/`PATCH` | `/assistant/autonomy/mode` | Consulta o conmuta entre modo `COPILOT` y `AUTONOMOUS`. |
+| `POST` | `/assistant/autonomy/tick` | Ejecuta un barrido sobre alarmas `ACTIVE` sin orden asociada en modo `AUTONOMOUS`. |
 
 ---
 
@@ -138,3 +139,4 @@ factorIA/
 - **Logging estructurado (JSON):** Todo turno de conversación y toda orden autónoma registrará `trace_id`, `mode`, `machine_id`, `alarm_code`, `retrieved_ids`, `hitl_triggered`, `latency_ms` y `token_usage` para auditoría operativa y análisis de rendimiento.
 - **Supervisión humana (*AI Act*):** El bloqueo en `CRITICAL_ERROR` y la confirmación en modo Copiloto implementan el principio de supervisión humana en código determinista.
 - **Evaluación reproducible (Sprint 3):** Banco de preguntas reales e incidencias simuladas midiendo *Retrieval Recall@K / MRR* en Qdrant, cumplimiento `100%` del bloqueo HITL en `CRITICAL_ERROR`, latencia p95 y coste por diagnóstico.
+- **Mejora futura (persistencia de checkpoints HITL):** El orquestador autónomo (`JUP-09`) arranca con `MemorySaver` y `InMemoryWorkOrderStore` encapsulados tras puertos; en una iteración posterior se sustituirán por un checkpointer persistente (`PostgresSaver` / `SqliteSaver`) y almacenamiento de `WorkOrder` en PostgreSQL para conservar hilos pausados ante reinicios de `assistant-api`.

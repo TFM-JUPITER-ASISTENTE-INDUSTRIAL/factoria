@@ -42,6 +42,7 @@ Se adopta el enfoque ***Docs-as-Code* dentro de `factorIA/docs/`** como fuente �
    - `docs/BITACORA.md`: registro cronológico inverso de hitos y cambios relevantes.
 2. **Diagramas en SVG nativo (`docs/diagrams/*.svg`):** Todos los diagramas de arquitectura se crean como archivos SVG versionados e incrustados en Markdown, evitando bloques Mermaid para garantizar fidelidad visual en cualquier visor.
 3. **Separación de binarios pesados:** Los catálogos brutos originales, presentaciones y vídeos permanecen fuera del repositorio Git en la carpeta compartida del equipo en Google Drive.
+4. **Regla de sincronización post-merge (sin ramas exclusivas de estado):** No se crean ramas ni PRs separadas únicamente para actualizar el estado tras un merge a `main`. Al arrancar la siguiente tarea (`JUP-XX`) desde `main` actualizado, el primer paso dentro de la propia rama de la nueva *feature* es sincronizar `STATUS.md`, `BACKLOG.md`, `ROADMAP.md` y `docs/diagrams/backlog-estado-proyecto.svg` con la PR recién integrada.
 
 ## 5. Consecuencias
 
