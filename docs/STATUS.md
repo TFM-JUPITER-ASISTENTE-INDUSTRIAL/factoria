@@ -54,4 +54,5 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 4. **`JUP-10` (Nitin / Daniel — pendiente):** Logging estructurado JSON (`trace_id`, `mode`, `alarm_code`, `latency_ms`, `token_usage`) en `assistant-api` y banco de casos para `JUP-16`.
 5. **`JUP-12` y `JUP-13` (Sprint 2B):** Sustituir los placeholders de Zona 2 (Centro de Orquestación / HITL) y Zona 3 (Chat Copiloto SSE) una vez mergeada la PR #16.
 
-> **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)
+> **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)  
+> **Cronograma de tareas pendientes:** [cronograma-tareas-pendientes.svg](diagrams/cronograma-tareas-pendientes.svg)
