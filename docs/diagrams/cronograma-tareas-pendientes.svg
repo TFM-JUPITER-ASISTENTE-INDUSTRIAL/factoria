@@ -94,12 +94,12 @@
   <!-- ================= FILAS DE TAREAS ================= -->
 
   <!-- 1. JUP-09 -->
-  <text x="42" y="177" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#F8FAFC">JUP-09 · En revisión (PR #16)</text>
-  <text x="42" y="195" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#94A3B8">Pasar a main la rama del modo autónomo (pausa en críticos).</text>
+  <text x="42" y="177" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#F8FAFC">JUP-09 · Completada (PR #16)</text>
+  <text x="42" y="195" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#94A3B8">Flujo autónomo y guardrail HITL integrados en main.</text>
   <rect x="444" y="168" width="108" height="24" rx="12" fill="#132A4D" stroke="#3B82F6" stroke-width="1"/>
   <text x="498" y="184" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#93C5FD">Daniel</text>
-  <rect x="590" y="169" width="51" height="24" rx="6" fill="#9A3412" stroke="#FB923C" stroke-width="1.4"/>
-  <text x="649" y="185" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#FDBA74">PR #16 → main</text>
+  <rect x="590" y="169" width="51" height="24" rx="6" fill="#065F46" stroke="#34D399" stroke-width="1.4"/>
+  <text x="649" y="185" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">PR #16 → main (22 Dic)</text>
 
   <!-- 2. JUP-10 -->
   <text x="42" y="227" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#F8FAFC">JUP-10 · Logs y casos de prueba</text>
@@ -189,5 +189,5 @@
   <text x="1296" y="683" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6EE7B7">v1.0 · 16 Feb</text>
 
   <!-- Pie -->
-  <text x="32" y="728" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#94A3B8">Nota: JUP-01..JUP-08 están en main. JUP-09 (PR #16) y JUP-11 (PR #17) están abiertas esperando revisión. Las fechas internas son orientativas.</text>
+  <text x="32" y="728" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#94A3B8">Nota: JUP-01..JUP-09 están en main. JUP-11 (PR #17) está abierta esperando revisión. Las fechas internas son orientativas.</text>
 </svg>

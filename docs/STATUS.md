@@ -2,7 +2,7 @@
 
 > **Última actualización:** `2026-12-26`  
 > **Fase activa:** **Fase 4 (Sprint 2B — Frontend HMI, Integración E2E y AWS)** en paralelo con cierre de Sprint 2A  
-> **Rama base `main`:** `bc78d48` (PR #15 mergeada; `JUP-08` completada)  
+> **Rama base `main`:** `f714856` (PR #16 mergeada; `JUP-09` completada)
 > **Próximo hito:** **Martes `2027-01-19`** — Hito 2: MVP Integrado + AWS
 
 ---
@@ -28,13 +28,13 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 | Aspecto | Estado Verificado (`2026-12-26`) |
 | :--- | :--- |
 | **Repositorio remoto** | `git@github.com:TFM-JUPITER-ASISTENTE-INDUSTRIAL/factoria.git` |
-| **Rama base `main`** | `bc78d48` (*Merge PR #15 `feat/assistant-langgraph-copilot`*) |
-| **Tests unitarios** | **43/43 pasando** en raíz + **21/21 pasando** en `assistant/` + **7/7 pasando** en `frontend/` (Vitest) |
+| **Rama base `main`** | `f714856` (*Merge PR #16 `feat/assistant-autonomous-hitl`*) |
+| **Tests unitarios** | **43/43 pasando** en raíz + **29/29 pasando** en `assistant/` + **7/7 pasando** en `frontend/` (Vitest) |
 | **Calidad / CI** | Ruff `0` errores en raíz y `assistant/`; CI activo con jobs `tests`, `assistant-tests`, `lint` y `frontend-build`. |
 | **Esquema BD / Alembic** | PostgreSQL 16 + SQLAlchemy 2.0, head `66497a22d88f` (ficha técnica enriquecida en `alarm_definitions`), aplicado por el servicio `migrator` |
 | **Datos maestros actuales** | 5 máquinas, 5 PLCs, 81 sensores y 165 definiciones con la ficha técnica enriquecida (seguridad, LOTO, resolución, reset, validación, perfil y tiempo estimado), expuesta en `GET /alarm-definitions` |
 | **Base vectorial (Qdrant)** | `qdrant/qdrant:v1.20.2` en Compose con healthcheck y volumen persistente. Colección `factoria_alarms_kb` con las 165 fichas (UUIDv5, 1536 dimensiones, coseno) e índices de payload sobre `machine_id`, `alarm_code`, `sensor_type`, `severity`, `required_profile` y `loto_required`, cargada por el servicio `ingestor` (`JUP-07`). |
-| **Servicio `assistant-api`** | Servicio `assistant-api` (`:8001`) integrado en Compose, con capa de recuperación (`HttpPlantClient` + `QdrantKnowledgeRetriever`), Router SQL/RAG agnóstico, prompts en `assistant/src/prompts/`, grafo LangGraph Copiloto y `POST /assistant/chat/stream` (SSE) (`JUP-08`). |
+| **Servicio `assistant-api`** | Servicio `assistant-api` (`:8001`) integrado en Compose, con capa de recuperación (`HttpPlantClient` + `QdrantKnowledgeRetriever`), Router SQL/RAG agnóstico, prompts en `assistant/src/prompts/`, grafo LangGraph Copiloto SSE (`JUP-08`) y flujo Simulación Autónoma HITL con `MemorySaver`/`interrupt()` (`JUP-09`; mejora futura: migrar a checkpointer persistente). |
 | **Servicio `frontend` (HMI)** | SPA en React + TypeScript + Tailwind CSS (Vite) servida con Nginx multi-stage en `:3000` (`JUP-11`). Proxy inverso `/api/plant/` y `/api/assistant/` (sin buffering SSE). Zona 1 operativa con línea de 5 máquinas en vivo, estado derivado `CRITICAL_ERROR` y panel de detalle; slots listos para `JUP-12` y `JUP-13`. |
 | **Higiene del repositorio** | `monitoring_log.json` eliminado e ignorado en `.gitignore`; `src/api/__init__.py` y `src/api/routes/__init__.py` versionados. |
 
@@ -49,10 +49,10 @@ Quedan aprobados los **5 ADRs fundacionales** y definida la arquitectura complet
 ## 4. Siguientes Acciones Inmediatas
 
 1. **`JUP-08` (Daniel — completada, PR #15):** Capa de recuperación, Router SQL/RAG, prompts desacoplados y Copiloto SSE integrados en `main` (`bc78d48`).
-2. **`JUP-09` (Daniel — en revisión, PR #16):** Grafo LangGraph de Simulación Autónoma con subagentes por perfil e `interrupt()` obligatorio en `CRITICAL_ERROR` pendiente de revisión/merge.
-3. **`JUP-11` (Daniel — implementada en `feat/frontend-hmi-base`):** Scaffold de `frontend/` (React + TS + Tailwind + Vite + Nginx multi-stage), línea de 5 máquinas en vivo con `plant-api`, Vitest y job `frontend-build` en CI.
+2. **`JUP-09` (Daniel — completada, PR #16):** Grafo LangGraph de Simulación Autónoma con subagentes por perfil e `interrupt()` obligatorio en `CRITICAL_ERROR`, integrado en `main` (`f714856`).
+3. **`JUP-11` (Daniel — implementada en `feat/frontend-hmi-base`, PR #17):** Scaffold de `frontend/` (React + TS + Tailwind + Vite + Nginx multi-stage), línea de 5 máquinas en vivo con `plant-api`, Vitest y job `frontend-build` en CI.
 4. **`JUP-10` (Nitin / Daniel — pendiente):** Logging estructurado JSON (`trace_id`, `mode`, `alarm_code`, `latency_ms`, `token_usage`) en `assistant-api` y banco de casos para `JUP-16`.
-5. **`JUP-12` y `JUP-13` (Sprint 2B):** Sustituir los placeholders de Zona 2 (Centro de Orquestación / HITL) y Zona 3 (Chat Copiloto SSE) una vez mergeada la PR #16.
+5. **`JUP-12` y `JUP-13` (Sprint 2B):** Sustituir los placeholders de Zona 2 (Centro de Orquestación / HITL) y Zona 3 (Chat Copiloto SSE) tras integrar las PR #16 y #17.
 
 > **Vista gráfica del backlog:** [backlog-estado-proyecto.svg](diagrams/backlog-estado-proyecto.svg)  
 > **Cronograma de tareas pendientes:** [cronograma-tareas-pendientes.svg](diagrams/cronograma-tareas-pendientes.svg)

@@ -46,7 +46,10 @@ class WorkOrder(BaseModel):
     status: WorkOrderStatus
     hitl_required: bool
     sources: list[str] = Field(default_factory=list)
+    subagent_trace: list[str] = Field(default_factory=list)
+    reviewer_note: str | None = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    resolved_at: datetime | None = None
 
 
 class HealthResponse(BaseModel):
@@ -75,3 +78,9 @@ class AutonomyModeRequest(BaseModel):
 
 class AutonomyModeResponse(BaseModel):
     mode: OperationMode
+
+
+class AutonomyTickResponse(BaseModel):
+    mode: OperationMode
+    processed_count: int = Field(ge=0)
+    work_orders: list[WorkOrder] = Field(default_factory=list)
