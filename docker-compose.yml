@@ -107,6 +107,17 @@ services:
     command: uv run --no-dev uvicorn src.api.main:app --host 0.0.0.0 --port 8001
     networks:
       - factoria-network
+  frontend:
+    build: ./frontend
+    container_name: factoria_frontend
+    restart: on-failure
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - "3000:80"
+    networks:
+      - factoria-network
 
 volumes:
   postgres_data:

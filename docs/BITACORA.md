@@ -4,6 +4,24 @@
 
 ---
 
+## `2026-12-26` — Scaffold del Frontend HMI con React, TypeScript, Tailwind y Nginx (`JUP-11`)
+
+### Resumen de trabajo realizado
+1. **Base de `frontend/` (`React 19`, `TypeScript`, `Tailwind v4`, `Vite 6`, `Vitest`):**
+   - Creada la estructura desacoplada `types/` → `api/` → `hooks/` → `utils/` → `components/` con paleta oficial FactorIA (`#0B1220`, `#0F172A`, `#1463FF`, `#00D4FF`, `#FF8A00`).
+   - Implementados los contratos espejo de `plant-api` (`AlarmStatus = "ACTIVE" | "SOLVED"`), `plantClient.ts` y `usePlantLive.ts` (refresco en paralelo cada `5s` con `AbortController`, pausa/reanudación, recarga manual y degradación elegante si `plant-api` no responde).
+   - Añadida lógica pura en `src/utils/plantStatus.ts` para ordenar las 5 máquinas según el flujo físico de línea y derivar el estado visual `CRITICAL_ERROR` a partir de las alarmas activas.
+2. **Layout HMI en 3 zonas (`ADR-004`):**
+   - **Zona 1 operativa:** `HeaderBar` (KPIs de `/status`, estado de enlace y controles), `ProductionLine` (5 estaciones en serie) y `MachineDetailPanel` (alarmas activas priorizando críticas y tabla de sensores).
+   - **Zonas 2 y 3 preparadas:** placeholders desacoplados para `JUP-12` (Centro de Orquestación / HITL) y `JUP-13` (Chat Copiloto SSE).
+3. **Contenedor multi-stage, Nginx proxy y CI:**
+   - `frontend/Dockerfile` (`node:22-alpine` → `nginx:1.27-alpine`) y `frontend/nginx.conf` con proxy inverso `/api/plant/` → `api:8000` y `/api/assistant/` → `assistant-api:8001` (`proxy_buffering off` para SSE), reflejado en `vite.config.ts` para desarrollo local.
+   - Servicio `frontend` (`3000:80`) integrado en `docker-compose.yml` y job `frontend-build` (`npm ci`, `typecheck`, `test`, `build`) añadido en `.github/workflows/ci.yml`.
+4. **Verificación:**
+   - `npm run typecheck`, `npm test` (`7/7` tests en Vitest) y `npm run build` en verde; `pytest` raíz (`43/43`) y `ruff check .` sin regresiones.
+
+---
+
 ## `2026-12-08` — Capa de recuperación, Router SQL/RAG y Copiloto SSE en `assistant-api` (`JUP-08`)
 
 ### Resumen de trabajo realizado
