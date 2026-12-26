@@ -383,7 +383,34 @@ uv run ruff check --config ../ruff.toml .
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=. uv run pytest -q
 ```
 
-La URL es necesaria para construir el engine durante los imports. Las pruebas usan dobles y no intentan conectarse a ella. El workflow `.github/workflows/ci.yml` ejecuta las pruebas unitarias y el linter (`ruff.toml`) en cada pull request.
+La URL es necesaria para construir el engine durante los imports. Las pruebas usan dobles y no intentan conectarse a ella. El workflow `.github/workflows/ci.yml` ejecuta las pruebas unitarias (`tests`, `assistant-tests`), el linter (`ruff.toml`) y el chequeo/build de `frontend/` (`frontend-build`) en cada pull request.
+
+## Interfaz HMI (`frontend/`)
+
+La interfaz operativa (`frontend/`) es una SPA en React + TypeScript + Tailwind CSS (Vite) con estética FactorIA:
+
+- **Navegación por Topbar sin scroll vertical:** cabecera compacta con pestañas entre **Planta en Vivo** (operativa), **Orquestación · HITL** (`JUP-12`) y **Copiloto IA** (`JUP-13`).
+- **Planta en Vivo:** línea de 5 máquinas en orden de proceso (`DENESTER-01 → TERMOFORMADORA-01 → ESTUCHADORA-01 → SERIALIZADORA-01 → ENCAJADORA-01`), refresco automático cada 5s (con pausa y actualización manual) y panel de detalle con scroll interno para alarmas activas y sensores.
+- **Proxy inverso:** tanto Vite (`server.proxy` en desarrollo) como Nginx (`nginx.conf` en Docker) reenvían `/api/plant/` → `plant-api:8000` y `/api/assistant/` → `assistant-api:8001` (con `proxy_buffering off` para SSE). Así el navegador siempre llama al mismo origen sin CORS ni URLs fijas en el bundle.
+
+### Con Docker Compose
+
+```bash
+docker compose up --build -d db migrator simulator api frontend
+```
+
+La interfaz queda accesible en `http://localhost:3000`.
+
+### Desarrollo local (`frontend/`)
+
+```bash
+cd frontend
+npm ci
+npm run dev        # Servidor de desarrollo con proxy hacia :8000 y :8001
+npm run typecheck  # Comprobación estricta TypeScript
+npm test           # Pruebas unitarias (Vitest)
+npm run build      # Compilación de producción en frontend/dist/
+```
 
 La comprobación de PostgreSQL se realiza funcionalmente arrancando Docker y consultando la API, separada del CI unitario.
 
@@ -415,6 +442,17 @@ factoria/
 │   └── pyproject.toml
 ├── data/alarm_catalogs/            # 5 CSV del seed + catálogo rico JSON (165 fichas)
 ├── docs/                           # Arquitectura, ADRs, backlog, roadmap y diagramas SVG
+├── frontend/                       # HMI React + TypeScript + Tailwind (Vite + Nginx)
+│   ├── src/
+│   │   ├── api/                    # Cliente HTTP tipado contra /api/plant
+│   │   ├── components/             # Header KPIs, línea de 5 máquinas, detalle y slots JUP-12/13
+│   │   ├── hooks/                  # Polling cada 5s con AbortController y pausa
+│   │   ├── types/                  # Contratos TypeScript espejo de Pydantic
+│   │   └── utils/                  # Orden físico de línea, estado derivado y tests Vitest
+│   ├── Dockerfile                  # Build multi-stage Node 22 -> Nginx 1.27
+│   ├── nginx.conf                  # SPA fallback y proxy inverso /api/plant y /api/assistant
+│   ├── package.json
+│   └── vite.config.ts
 ├── src/
 │   ├── api/
 │   │   ├── routes/

@@ -220,3 +220,7 @@ __marimo__/
 # Logs locales obsoletos / generados en runtime
 monitoring_log.json
 
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+

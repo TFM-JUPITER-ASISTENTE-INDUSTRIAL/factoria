@@ -44,13 +44,13 @@
 
 ### Sprint 2B — Frontend HMI, Integración E2E y Despliegue Cloud AWS (`2026-12-23 → 2027-01-19` · Hito 2)
 
-| ID | Tarea | Owner | Rama sugerida | Criterios de Aceptación |
-| :--- | :--- | :--- | :--- | :--- |
-| `JUP-11` | Scaffold de `frontend/` (React + TypeScript + Tailwind + Vite) con paleta FactorIA y Dockerfile multi-stage en Compose. | Daniel | `feat/frontend-hmi-base` | SPA levanta en Docker Compose y muestra estado real de las 5 máquinas desde `plant-api`. |
-| `JUP-12` | Vista de **Centro de Orquestación**: selector `Copiloto / Simulación Autónoma`, tarjetas de subagentes despachados y bandeja HITL para aprobar/rechazar `CRITICAL_ERROR`. | Daniel / Luis | `feat/frontend-work-orders` | En vivo se ve auto-reparar un `ERROR` y frenar un `CRITICAL_ERROR` hasta pulsar **Aprobar**. |
-| `JUP-13` | Panel de **Chat Copiloto SSE** con visualización de fuentes, perfil requerido y checklist de seguridad/reset. | Daniel / Nitin | `feat/frontend-copilot-chat` | Streaming fluido palabra por palabra en pantalla con citas y botón de confirmación. |
-| `JUP-14` | Suite de pruebas E2E (`plant-api` + `qdrant` + `assistant-api`) validando flujo Copiloto, auto-resolución `ERROR` y bloqueo `CRITICAL_ERROR`. | Nitin / Luis | `test/e2e-integration` | Suite E2E reproducible en CI / local verificando los 3 escenarios principales. |
-| `JUP-15` | Despliegue funcional del stack completo en **AWS** con scripts e infraestructura reproducible. | Daniel / Luis / Nitin | `infra/aws-deploy` | Entorno accesible en AWS con scripts/guía reproducible listos para el `19 Ene`. |
+| ID | Tarea | Owner | Rama sugerida | Criterios de Aceptación | Estado |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| `JUP-11` | Scaffold de `frontend/` (React + TypeScript + Tailwind + Vite) con paleta FactorIA y Dockerfile multi-stage en Compose. | Daniel | `feat/frontend-hmi-base` | SPA levanta en Docker Compose y muestra estado real de las 5 máquinas desde `plant-api`. | Completado |
+| `JUP-12` | Vista de **Centro de Orquestación**: selector `Copiloto / Simulación Autónoma`, tarjetas de subagentes despachados y bandeja HITL para aprobar/rechazar `CRITICAL_ERROR`. | Daniel / Luis | `feat/frontend-work-orders` | En vivo se ve auto-reparar un `ERROR` y frenar un `CRITICAL_ERROR` hasta pulsar **Aprobar**. | Pendiente |
+| `JUP-13` | Panel de **Chat Copiloto SSE** con visualización de fuentes, perfil requerido y checklist de seguridad/reset. | Daniel / Nitin | `feat/frontend-copilot-chat` | Streaming fluido palabra por palabra en pantalla con citas y botón de confirmación. | Pendiente |
+| `JUP-14` | Suite de pruebas E2E (`plant-api` + `qdrant` + `assistant-api`) validando flujo Copiloto, auto-resolución `ERROR` y bloqueo `CRITICAL_ERROR`. | Nitin / Luis | `test/e2e-integration` | Suite E2E reproducible en CI / local verificando los 3 escenarios principales. | Pendiente |
+| `JUP-15` | Despliegue funcional del stack completo en **AWS** con scripts e infraestructura reproducible. | Daniel / Luis / Nitin | `infra/aws-deploy` | Entorno accesible en AWS con scripts/guía reproducible listos para el `19 Ene`. | Pendiente |
 
 ---
 

@@ -4,6 +4,23 @@
 
 ---
 
+## `2026-12-26` — Scaffold del Frontend HMI con React, TypeScript, Tailwind y Nginx (`JUP-11`)
+
+### Resumen de trabajo realizado
+1. **Base de `frontend/` (`React 19`, `TypeScript`, `Tailwind v4`, `Vite 6`, `Vitest`):**
+   - Creada la estructura desacoplada `types/` → `api/` → `hooks/` → `utils/` → `components/` con paleta oficial FactorIA (`#0B1220`, `#0F172A`, `#1463FF`, `#00D4FF`, `#FF8A00`).
+   - Implementados los contratos espejo de `plant-api` (`AlarmStatus = "ACTIVE" | "SOLVED"`), `plantClient.ts` y `usePlantLive.ts` (refresco en paralelo cada `5s` con `AbortController`, pausa/reanudación, recarga manual y degradación elegante si `plant-api` no responde).
+   - Añadida lógica pura en `src/utils/plantStatus.ts` para ordenar las 5 máquinas según el flujo físico de línea y derivar el estado visual `CRITICAL_ERROR` a partir de las alarmas activas.
+2. **Layout HMI en 3 zonas con navegación por Topbar (`ADR-004`):**
+   - `HeaderBar` compacta con KPIs de `/status`, estado de enlace, controles y pestañas para cambiar entre **Planta en Vivo**, **Orquestación · HITL** (`JUP-12`) y **Copiloto IA** (`JUP-13`) sin scroll global en desktop (`lg:h-screen lg:overflow-hidden`).
+   - **Planta en Vivo:** `ProductionLine` (5 estaciones en serie) y `MachineDetailPanel` ocupando el alto restante con scroll interno para alarmas activas (priorizando críticas) y tabla de sensores.
+   - **Orquestación y Copiloto:** placeholders desacoplados listos para `JUP-12` y `JUP-13`.
+3. **Contenedor multi-stage, Nginx proxy y CI:**
+   - `frontend/Dockerfile` (`node:22-alpine` → `nginx:1.27-alpine`) y `frontend/nginx.conf` con proxy inverso `/api/plant/` → `api:8000` y `/api/assistant/` → `assistant-api:8001` (`proxy_buffering off` para SSE), reflejado en `vite.config.ts` para desarrollo local.
+   - Servicio `frontend` (`3000:80`) integrado en `docker-compose.yml` y job `frontend-build` (`npm ci`, `typecheck`, `test`, `build`) añadido en `.github/workflows/ci.yml`.
+4. **Verificación:**
+   - `npm run typecheck`, `npm test` (`7/7` tests en Vitest) y `npm run build` en verde; `pytest` raíz (`43/43`) y `ruff check .` sin regresiones.
+
 ## `2026-12-08` — Simulación Autónoma LangGraph y Guardrail HITL en `assistant-api` (`JUP-09`)
 
 ### Resumen de trabajo realizado
@@ -17,7 +34,6 @@
    - 8 tests nuevos (`test_graph_autonomous.py` y `test_api_autonomous.py`) cubriendo auto-resolución, pausa/reanudación HITL, rechazo sin cierre en planta, modo `COPILOT` y barrido `/autonomy/tick`; la suite de `assistant/` pasa a `29/29` con `ruff check .` en `0` errores.
 4. **Mejora futura anotada:**
    - Migrar el checkpointer `MemorySaver` y `InMemoryWorkOrderStore` a una alternativa persistente (`PostgresSaver` o `SqliteSaver` + tabla de órdenes en PostgreSQL) para conservar hilos HITL pausados tras reinicios de `assistant-api`.
-
 ---
 
 ## `2026-12-08` — Capa de recuperación, Router SQL/RAG y Copiloto SSE en `assistant-api` (`JUP-08`)
